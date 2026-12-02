@@ -1,4 +1,5 @@
 import { appendFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import type { Rec } from '../core/warehouse';
 
@@ -8,7 +9,7 @@ import type { Rec } from '../core/warehouse';
  */
 export class FileStore {
   private cache: Record<string, Rec[]> = {};
-  constructor(private dir = join(process.cwd(), 'data', 'warehouse')) {
+  constructor(private dir = process.env.OPS_DATA_DIR || (process.env.VERCEL === '1' ? join(tmpdir(), 'infinite-ai-warehouse') : join(process.cwd(), 'data', 'warehouse'))) {
     mkdirSync(this.dir, { recursive: true });
     for (const f of readdirSync(this.dir).filter((n) => n.endsWith('.jsonl'))) {
       this.cache[f.slice(0, -6)] = readFileSync(join(this.dir, f), 'utf8').split('\n').filter(Boolean).map((l, i) => {

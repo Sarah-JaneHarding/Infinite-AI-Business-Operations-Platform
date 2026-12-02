@@ -78,14 +78,33 @@ export function Overview() {
 
 export function Dept({ id }: { id: string }) {
   const d = deptById(id);
-  const { p, tick } = useOps();
+  const { p, tick, go } = useOps();
   const extraAgents = useMemo(() => (p ? customAgents(p.warehouse, id) : []), [p, id, tick]);
   const extraWidgets = useMemo(() => (p ? customWidgets(p.warehouse, id) : []), [p, id, tick]);
   if (!d) return null;
+  const idx = DEPARTMENTS.findIndex((x) => x.id === id);
+  const prevDept = DEPARTMENTS[(idx - 1 + DEPARTMENTS.length) % DEPARTMENTS.length]!;
+  const nextDept = DEPARTMENTS[(idx + 1) % DEPARTMENTS.length]!;
   return (
     <div className="space-y-4">
-      <div><h1 className="flex items-center gap-2 text-2xl font-bold"><Icon name={d.icon} size={24} /> {d.name}</h1><p style={{ color: 'var(--muted)' }}>{d.mission}</p>
-        <div className="mt-2 flex flex-wrap gap-1.5">{d.frameworks.map((f) => <Badge key={f}>{f}</Badge>)}</div></div>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="flex items-center gap-2 text-2xl font-bold"><Icon name={d.icon} size={24} /> {d.name}</h1>
+          <p style={{ color: 'var(--muted)' }}>{d.mission}</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">{d.frameworks.map((f) => <Badge key={f}>{f}</Badge>)}</div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" className="btn text-xs" onClick={() => go({ name: 'dept', id: prevDept.id })}>
+            ← {prevDept.name}
+          </button>
+          <button type="button" className="btn text-xs" onClick={() => go({ name: 'dept', id: nextDept.id })}>
+            {nextDept.name} →
+          </button>
+          <button type="button" className="btn text-xs" onClick={() => go({ name: 'genteam' })}>
+            GenTeam Pods
+          </button>
+        </div>
+      </div>
       <DeptChat deptId={id} />
       <h2 className="text-lg font-semibold">Agents</h2>
       <div className="grid gap-3 xl:grid-cols-2">{[...d.agents, ...extraAgents].map((a) => <AgentRunner key={a.id} agent={a} />)}</div>
@@ -145,22 +164,8 @@ export function LedgerView() {
   );
 }
 
-export function WarehouseView() {
-  const { p, tick, mode } = useOps();
-  void tick;
-  const cols = p?.warehouse.collections() ?? {};
-  return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Data warehouse</h1>
-      <p style={{ color: 'var(--muted)' }}>Every artefact version, run, approval, ledger entry, Brain fact and department record lives here. Append-only; hash-addressed. Storage: <b>{mode === 'server' ? 'server JSON-lines files (data/warehouse)' : 'this browser only (localStorage)'}</b>.</p>
-      <Card title="Collections">
-        <table className="t"><thead><tr><th>Collection</th><th>Records</th></tr></thead><tbody>{Object.entries(cols).map(([c, n]) => <tr key={c}><td className="mono">{c}</td><td>{n}</td></tr>)}{!Object.keys(cols).length && <tr><td colSpan={2}>Empty.</td></tr>}</tbody></table>
-        <button className="btn mt-3" onClick={() => download('infinite-ai-warehouse.jsonl', p!.warehouse.exportJsonl(), 'application/x-ndjson')}><Download size={14} /> Download full export (.jsonl)</button>
-      </Card>
-      {mode === 'local' && <Card><p className="text-sm">Browser storage can be cleared by the browser. Run the server (<span className="mono">npm run dev</span>) for durable files, and download exports regularly.</p></Card>}
-    </div>
-  );
-}
+export { WarehouseView } from './WarehouseView';
+
 
 export function ConnectorView() {
   const { live, liveError, refreshLive, mode, health } = useOps();

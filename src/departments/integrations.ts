@@ -1,11 +1,12 @@
 /** What the platform connects to, and honestly, what state each connection is in. Nothing here claims a connection that does not exist. */
-export interface HealthLike { githubToken?: boolean; llm?: boolean; ecosystemWrites?: boolean; prWrites?: boolean; webhook?: boolean; outbound?: boolean; inbound?: boolean; calendarFeed?: boolean; auth?: 'users' | 'open' }
+export interface HealthLike { githubToken?: boolean; llm?: boolean; ecosystemWrites?: boolean; prWrites?: boolean; webhook?: boolean; outbound?: boolean; inbound?: boolean; calendarFeed?: boolean; genspark?: boolean; auth?: 'users' | 'open' }
 export type IntState = 'live' | 'off' | 'not_built' | 'built_in';
 export interface Integration { id: string; name: string; direction: 'in' | 'out' | 'both' | 'file'; state: IntState; what: string; how: string }
 
 export function integrations(h: HealthLike | null, serverMode: boolean): Integration[] {
   const s = (on?: boolean): IntState => (serverMode && on ? 'live' : 'off');
   return [
+    { id: 'genspark-genteam', name: 'Genspark Workspace & GenTeam Pods', direction: 'both', state: h?.genspark ? 'live' : 'built_in', what: 'Bind your Genspark workspace URL, dispatch GenTeam pods across any of the 16 departments, and clone GenTeam agent specs into validated Infinite-AI contracts.', how: 'Open GenTeam Workspace in the sidebar to bind your Genspark URL, clone pods, or configure optional server-side GENSPARK_API_KEY in .env.' },
     { id: 'files', name: 'Files: Word, Excel, PDF, CSV, JSON, Markdown, HTML', direction: 'file', state: 'built_in', what: 'Upload any file; download or print documents in these formats.', how: 'Library & Templates. Word and Excel open in Microsoft 365 and Google Docs/Sheets as ordinary files.' },
     { id: 'github-read', name: 'GitHub: read the ecosystem repository', direction: 'in', state: s(h?.githubToken), what: 'Live facts (pull requests, builds, open questions) shown as sourced figures.', how: 'Set GITHUB_TOKEN on the server. Without it the platform uses the public, rate-limited API or a saved snapshot.' },
     { id: 'github-issue', name: 'GitHub: open an issue from an approved artefact', direction: 'out', state: s(h?.ecosystemWrites), what: 'Opens an issue only. It never pushes code.', how: 'Set OPS_ALLOW_ECOSYSTEM_WRITES=true and a token that can write issues.' },

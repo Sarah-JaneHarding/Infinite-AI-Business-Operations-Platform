@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, FileCode, ShieldCheck, Sparkles, Database, FileText, Layers, Wrench, GitFork } from 'lucide-react';
+import { ArrowLeft, BookOpen, ShieldCheck, Sparkles, FileText, Layers, Wrench, GitFork } from 'lucide-react';
 import { DocsAndRatify } from '../../legacy/components/DocsAndRatify';
 import { Studio } from './Studio';
 import { Library } from './Library';
@@ -16,10 +16,15 @@ interface DocumentStudioProps {
 type StudioTab = 'policy' | 'artefacts' | 'library' | 'builders' | 'integrations';
 
 export function DocumentStudio({ initialArtefactId, initialDocId }: DocumentStudioProps) {
-  const { p, actor, bump, go } = useOps();
-  const [activeTab, setActiveTab] = useState<StudioTab>(initialArtefactId ? 'artefacts' : 'library');
-  // Opening an artefact from another tab (the Library's "Send to review") switches to the artefacts tab.
-  useEffect(() => { if (initialArtefactId) setActiveTab('artefacts'); }, [initialArtefactId]);
+  const { p, actor, bump, go, goBack, canGoBack, backTargetLabel } = useOps();
+  const [activeTab, setActiveTab] = useState<StudioTab>(
+    initialArtefactId ? 'artefacts' : initialDocId ? 'policy' : 'library'
+  );
+  // Opening an artefact or document from another tab or view switches to the corresponding tab.
+  useEffect(() => { 
+    if (initialArtefactId) setActiveTab('artefacts'); 
+    else if (initialDocId) setActiveTab('policy');
+  }, [initialArtefactId, initialDocId]);
   // Counted from the stored artefacts, never from a number typed into the screen.
   const ratifiedCount = countRatified(p?.artefacts() ?? []);
 
@@ -80,6 +85,16 @@ export function DocumentStudio({ initialArtefactId, initialDocId }: DocumentStud
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-600 px-2 font-mono">
+            {canGoBack && (
+              <button
+                type="button"
+                onClick={goBack}
+                className="btn text-xs py-1 px-2.5 flex items-center gap-1 bg-slate-100 text-slate-800 hover:bg-slate-200 border-slate-300 font-sans"
+              >
+                <ArrowLeft size={13} />
+                <span>Back to {backTargetLabel}</span>
+              </button>
+            )}
             <ShieldCheck size={14} className="text-emerald-700" />
             <span className="hidden sm:inline">Non-bypassable Human Decision Gate (Law 02)</span>
           </div>

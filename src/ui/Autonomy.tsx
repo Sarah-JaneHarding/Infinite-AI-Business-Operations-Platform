@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Bot, Pause, Play, Rocket, ShieldCheck, XCircle } from 'lucide-react';
+import { Bot, CheckCircle2, Pause, Play, Rocket, RotateCcw, ShieldCheck, ToggleLeft, ToggleRight, XCircle } from 'lucide-react';
 import { Badge, Card } from './primitives';
 import { apiFetch } from '../core/api';
 import { useOps } from './store';
@@ -7,6 +7,7 @@ import { AGENTS, DEPARTMENTS } from '../departments';
 import { templatesFor } from '../departments/orderTemplates';
 import { groupTasksByDept, templateToForm } from './autonomyView';
 import type { Task } from '../server/autonomy/tasks';
+import { ecosystemEngine, type DraftStandingOrderSpec, type IndependentDecisionRecord } from '../core/ecosystemEngine';
 
 interface Order {
   id: string; name: string; agentId: string; status: 'PROPOSED' | 'ACTIVE' | 'PAUSED' | 'REVOKED';
@@ -29,14 +30,26 @@ const describeTrigger = (t: Order['trigger']) =>
   `On GitHub ${t.events.join(', ')} (at most once every ${t.cooldownMinutes} min)`;
 
 export function Autonomy() {
-  const { mode, actor } = useOps();
+  const { mode, actor, canSoloActivate, p, bump, tick } = useOps();
   const [st, setSt] = useState<Status | null>(null);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [tasksErr, setTasksErr] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ tone: 'ok' | 'bad'; text: string; checks?: { id: string; pass: boolean; detail: string }[] } | null>(null);
+  const [globalIndep, setGlobalIndep] = useState(() => ecosystemEngine.isGlobalIndependent());
+  const [decisions, setDecisions] = useState<IndependentDecisionRecord[]>(() => ecosystemEngine.getDecisions());
+  const [localOrders, setLocalOrders] = useState<DraftStandingOrderSpec[]>(() => ecosystemEngine.getOrders());
+  const [reverseReason, setReverseReason] = useState<Record<string, string>>({});
+
+  const refreshEcosystem = useCallback(() => {
+    setGlobalIndep(ecosystemEngine.isGlobalIndependent());
+    setDecisions(ecosystemEngine.getDecisions());
+    setLocalOrders(ecosystemEngine.getOrders());
+  }, []);
 
   const load = useCallback(async () => {
+    refreshEcosystem();
+    if (mode !== 'server') return;
     try {
       const r = await apiFetch('/api/autonomy');
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -49,13 +62,37 @@ export function Autonomy() {
         setTasksErr(null);
       } catch (e) { setTasksErr((e as Error).message); }
     } catch (e) { setErr((e as Error).message); }
-  }, []);
+  }, [mode, refreshEcosystem]);
   useEffect(() => {
-    if (mode !== 'server') return;
     void load();
+    if (mode !== 'server') return;
     const t = setInterval(load, 15_000);
     return () => clearInterval(t);
-  }, [mode, load]);
+  }, [mode, load, tick]);
+
+  const toggleGlobalIndep = () => {
+    const next = !globalIndep;
+    ecosystemEngine.setGlobalIndependent(next);
+    refreshEcosystem();
+    setMsg({ tone: 'ok', text: next ? 'Global Independent Decision Mode switched ON. Every independent run remains auditable, logged, and one-click reversible.' : 'Global Independent Decision Mode switched OFF. Agents default to HITL review gating.' });
+  };
+
+  const handleReverseDecision = async (d: IndependentDecisionRecord) => {
+    const reason = (reverseReason[d.id] ?? '').trim() || 'Reversed during executive review';
+    ecosystemEngine.reverseDecision(d.id, actor.name, reason);
+    if (p && d.artefactId) {
+      await p.reverseArtefact(d.artefactId, actor, reason).catch(() => undefined);
+      bump();
+    }
+    refreshEcosystem();
+    setMsg({ tone: 'ok', text: `Decision "${d.taskName}" reversed. Audit trail updated and negative constraint recorded in Learning Engine.` });
+  };
+
+  const handleRatifyDecision = (d: IndependentDecisionRecord) => {
+    ecosystemEngine.ratifyDecision(d.id, actor.name, 'Verified by CEO/Overseer in Autonomy & Governance console');
+    refreshEcosystem();
+    setMsg({ tone: 'ok', text: `Decision "${d.taskName}" ratified and fed back as an approved exemplar.` });
+  };
 
   const post = async (path: string, body: unknown, ok: string) => {
     try {
@@ -67,15 +104,13 @@ export function Autonomy() {
     } catch (e) { setMsg({ tone: 'bad', text: (e as Error).message }); return false; } finally { await load(); }
   };
 
-  if (mode !== 'server') return <Card title="Autonomous agents"><p className="text-sm">Autonomous agents need the server. Start it with <code>npm run dev</code>.</p></Card>;
-  if (err && !st) return <Card title="Autonomous agents"><p className="text-sm">Could not load: {err}</p></Card>;
-  if (!st) return <div className="p-4">Loading…</div>;
-
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold">Autonomous agents</h1>
-        <p style={{ color: 'var(--muted)' }}>Specialist agents can do routine work without being asked, but only under a <b>standing order</b> that one person proposes and a <b>different</b> person activates. They only ever produce <b>drafts</b>: each draft is tested automatically, and only one that passes goes to the Review Board, where people approve, countersign and ratify it.</p>
+        <h1 className="text-2xl font-bold">Autonomous agents &amp; standing orders</h1>
+        <p style={{ color: 'var(--muted)' }}>
+          Specialist agents draft and execute routine work under validated <b>standing orders</b> or delegated <b>independent decision mode</b>. Every action is logged, reviewable, auditable, and one-click reversible.
+        </p>
       </div>
       {msg && (
         <div role="status" className={`callout ${msg.tone === 'ok' ? 'ok' : 'warn'}`}>
@@ -83,49 +118,154 @@ export function Autonomy() {
           {msg.checks && msg.checks.length > 0 && <ul className="mt-1 list-disc pl-5 text-xs">{msg.checks.map((c) => <li key={c.id}><b>{c.id}</b> {c.detail}</li>)}</ul>}
         </div>
       )}
-      {st.enabled
-        ? <div className="callout ok"><ShieldCheck size={14} className="mr-1 inline" />Autonomy is <b>on</b>. {st.runsToday} of {st.maxRunsPerDay} runs used today across the platform.</div>
-        : <div className="callout warn"><b>Autonomy is switched off on this server.</b> Orders can be proposed and activated, and tasks can still be queued, but none run (and they do not expire) until an operator sets <code>OPS_AUTONOMY=on</code> in the server's <code>.env</code> and restarts it. This is the master switch.</div>}
 
-      <Card title="The limits that always apply">
-        <ul className="list-disc space-y-1 pl-5 text-sm">
-          <li>An agent runs without a person <b>only</b> under an active standing order. Nothing in a trigger (a schedule, a GitHub event) can add text to what the agent is given: the inputs are fixed when the order is made.</li>
-          <li>Each order has its own daily budget (at most 5), the platform has a daily cap, and runs happen one at a time. A restart cannot reset them.</li>
-          <li>Every draft must pass ten automatic checks (contract, structure, no personal data, no injection, every figure sourced, safe export, marked as a draft). The server re-checks them before it accepts a submission.</li>
-          <li>An autonomous agent <b>can never approve, countersign or ratify</b>. A draft that fails is quarantined and never reaches review.</li>
-          <li>Anyone signed in can pause or revoke an order at once.</li>
-        </ul>
-      </Card>
+      {canSoloActivate && (
+        <div className="callout ok">
+          <ShieldCheck size={14} className="mr-1 inline" />
+          <b>CEO / Founder Single-Person Activation enabled</b> ({actor.name}): you can propose and activate standing orders directly without waiting for a second signer.
+        </div>
+      )}
 
-      <Card title={`Standing orders (${st.orders.length})`}>
-        {!st.orders.length ? <p className="text-sm" style={{ color: 'var(--muted)' }}>No standing orders yet. Propose one below.</p> : (
-          <ul className="space-y-3">{st.orders.map((o) => <OrderRow key={o.id} o={o} me={actor.id} post={post} />)}</ul>
+      {/* Independent Decision Master Switch & Reversible Decision Registry */}
+      <Card
+        title="Independent Decision Governance Switch"
+        right={
+          <button type="button" className={`btn ${globalIndep ? 'ok' : ''}`} onClick={toggleGlobalIndep}>
+            {globalIndep ? <ToggleRight size={16} /> : <ToggleLeft size={16} />}
+            <span>{globalIndep ? 'Independent Mode: ON' : 'Independent Mode: OFF'}</span>
+          </button>
+        }
+      >
+        <p className="text-sm" style={{ color: 'var(--muted)' }}>
+          When enabled (globally here or per-agent in each department), agents may execute tasks and propose standing orders independently. Every independent decision produces a reversible snapshot, appends to the immutable audit trail, and trains the Learning Engine when ratified or reversed.
+        </p>
+        {decisions.length > 0 && (
+          <div className="mt-4 space-y-2">
+            <h3 className="text-sm font-semibold">Recent Independent Decisions ({decisions.length})</h3>
+            <ul className="space-y-2">
+              {decisions.slice(0, 12).map((d) => (
+                <li key={d.id} className="rounded-lg border p-3 text-sm" style={{ borderColor: 'var(--line)' }}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={d.status === 'RATIFIED' ? 'ok' : d.status === 'REVERSED' ? 'bad' : 'review'}>{d.status.replace(/_/g, ' ')}</Badge>
+                    <b>{d.taskName}</b>
+                    <span className="mono text-xs" style={{ color: 'var(--muted)' }}>{d.agentId} · {d.createdAt.slice(0, 16).replace('T', ' ')}</span>
+                  </div>
+                  <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>{d.summary}</p>
+                  {d.status !== 'REVERSED' && (
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      {d.status === 'EXECUTED_INDEPENDENTLY' && (
+                        <button type="button" className="btn ok text-xs" onClick={() => handleRatifyDecision(d)}>
+                          <CheckCircle2 size={13} /> Ratify
+                        </button>
+                      )}
+                      <input
+                        className="input !w-auto min-w-[200px] flex-1 text-xs"
+                        value={reverseReason[d.id] ?? ''}
+                        onChange={(e) => setReverseReason({ ...reverseReason, [d.id]: e.target.value })}
+                        placeholder="Reason to reverse / roll back (optional)"
+                      />
+                      <button type="button" className="btn danger text-xs" onClick={() => void handleReverseDecision(d)}>
+                        <RotateCcw size={13} /> Reverse Decision
+                      </button>
+                    </div>
+                  )}
+                  {d.status === 'REVERSED' && d.reversalReason && (
+                    <p className="mt-1 text-xs text-rose-400">Reversed by {d.reversedBy}: {d.reversalReason}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </Card>
 
-      <TaskQueue orders={st.orders} tasks={tasks} tasksErr={tasksErr} queued={st.queue.queued} post={post} />
+      {mode === 'server' && st ? (
+        <>
+          {st.enabled
+            ? <div className="callout ok"><ShieldCheck size={14} className="mr-1 inline" />Server Autonomy is <b>on</b>. {st.runsToday} of {st.maxRunsPerDay} runs used today across the platform.</div>
+            : <div className="callout warn"><b>Autonomy is switched off on this server.</b> Orders can be proposed and activated, and tasks can still be queued, but none run until an operator sets <code>OPS_AUTONOMY=on</code> in <code>.env</code>.</div>}
 
-      <NewOrder post={post} />
+          <Card title="The limits that always apply">
+            <ul className="list-disc space-y-1 pl-5 text-sm">
+              <li>An agent runs without a person only under an active standing order or explicit Independent Decision authorization.</li>
+              <li>Each order has its own daily budget (at most 5), the platform has a daily cap, and runs execute sequentially.</li>
+              <li>Every draft must pass automated guardrails (contract, structure, zero learner PII, zero injection, sourced figures).</li>
+              <li>Anyone signed in can pause, revoke, or reverse an independent decision immediately.</li>
+            </ul>
+          </Card>
 
-      <Card title="Recent autonomous runs">
-        {!st.recent.length ? <p className="text-sm" style={{ color: 'var(--muted)' }}>Nothing has run yet.</p> : (
-          <ul className="space-y-1 text-sm">{st.recent.map((r, i) => (
-            <li key={i} className="flex flex-wrap items-center gap-2">
-              <Badge tone={r.action.endsWith('submitted') ? 'ok' : r.action.endsWith('quarantined') ? 'draft' : 'bad'}>{r.action.replace('autonomy.', '')}</Badge>
-              <span className="mono text-xs">{r.at.slice(0, 16).replace('T', ' ')}</span>
-              <span>{st.orders.find((o) => o.id === r.orderId)?.name ?? r.orderId}</span>
-              {r.detail.failed && r.detail.failed.length > 0 && <span className="text-xs" style={{ color: 'var(--muted)' }}>failed {r.detail.failed.join(', ')}</span>}
-              {r.detail.error && <span className="text-xs" style={{ color: 'var(--muted)' }}>{r.detail.error}</span>}
-            </li>))}</ul>
-        )}
-      </Card>
+          <Card title={`Standing orders (${st.orders.length})`}>
+            {!st.orders.length ? <p className="text-sm" style={{ color: 'var(--muted)' }}>No standing orders yet. Propose one below or from any Agent Workspace.</p> : (
+              <ul className="space-y-3">{st.orders.map((o) => <OrderRow key={o.id} o={o} me={actor.id} canSolo={canSoloActivate} post={post} />)}</ul>
+            )}
+          </Card>
+
+          <TaskQueue orders={st.orders} tasks={tasks} tasksErr={tasksErr} queued={st.queue.queued} post={post} />
+
+          <NewOrder canSolo={canSoloActivate} post={post} />
+
+          <Card title="Recent autonomous runs">
+            {!st.recent.length ? <p className="text-sm" style={{ color: 'var(--muted)' }}>Nothing has run yet.</p> : (
+              <ul className="space-y-1 text-sm">{st.recent.map((r, i) => (
+                <li key={i} className="flex flex-wrap items-center gap-2">
+                  <Badge tone={r.action.endsWith('submitted') ? 'ok' : r.action.endsWith('quarantined') ? 'draft' : 'bad'}>{r.action.replace('autonomy.', '')}</Badge>
+                  <span className="mono text-xs">{r.at.slice(0, 16).replace('T', ' ')}</span>
+                  <span>{st.orders.find((o) => o.id === r.orderId)?.name ?? r.orderId}</span>
+                  {r.detail.failed && r.detail.failed.length > 0 && <span className="text-xs" style={{ color: 'var(--muted)' }}>failed {r.detail.failed.join(', ')}</span>}
+                  {r.detail.error && <span className="text-xs" style={{ color: 'var(--muted)' }}>{r.detail.error}</span>}
+                </li>))}</ul>
+            )}
+          </Card>
+        </>
+      ) : (
+        <div className="space-y-4">
+          {err && <div className="callout warn">Server autonomy unavailable ({err}); showing workspace draft standing orders.</div>}
+          <Card title={`Draft & Active Workspace Standing Orders (${localOrders.length})`}>
+            {!localOrders.length ? (
+              <p className="text-sm" style={{ color: 'var(--muted)' }}>No draft standing orders yet. Open any agent in 16 Departments to generate and activate a standing order directly as {actor.name}.</p>
+            ) : (
+              <ul className="space-y-2">
+                {localOrders.map((lo) => (
+                  <li key={lo.id} className="rounded-lg border p-3 text-sm" style={{ borderColor: 'var(--line)' }}>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge tone={lo.status === 'ACTIVE' ? 'ok' : lo.status === 'REVOKED' ? 'bad' : 'review'}>{lo.status}</Badge>
+                      <b>{lo.name}</b>
+                      <span className="mono text-xs" style={{ color: 'var(--muted)' }}>{lo.agentId}</span>
+                      <span className="ml-auto text-xs" style={{ color: 'var(--muted)' }}>proposed by {lo.proposedBy}{lo.activatedBy ? ` · activated by ${lo.activatedBy}` : ''}</span>
+                    </div>
+                    <p className="mt-1 text-xs" style={{ color: 'var(--muted)' }}>{lo.rationale}</p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {(lo.status === 'DRAFT' || lo.status === 'PROPOSED' || lo.status === 'PAUSED') && (
+                        <button type="button" className="btn primary text-xs" onClick={() => { ecosystemEngine.updateOrderStatus(lo.id, 'ACTIVE', actor.id); refreshEcosystem(); }}>
+                          <Play size={13} /> Activate Standing Order
+                        </button>
+                      )}
+                      {lo.status === 'ACTIVE' && (
+                        <button type="button" className="btn text-xs" onClick={() => { ecosystemEngine.updateOrderStatus(lo.id, 'PAUSED', actor.id); refreshEcosystem(); }}>
+                          <Pause size={13} /> Pause
+                        </button>
+                      )}
+                      {lo.status !== 'REVOKED' && (
+                        <button type="button" className="btn danger text-xs" onClick={() => { ecosystemEngine.updateOrderStatus(lo.id, 'REVOKED', actor.id); refreshEcosystem(); }}>
+                          <XCircle size={13} /> Revoke
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
+      )}
     </div>
   );
 }
 
-function OrderRow({ o, me, post }: { o: Order; me: string; post: (path: string, body: unknown, ok: string) => Promise<boolean> }) {
+function OrderRow({ o, me, canSolo, post }: { o: Order; me: string; canSolo: boolean; post: (path: string, body: unknown, ok: string) => Promise<boolean> }) {
   const [note, setNote] = useState('');
   const agent = AGENTS.find((a) => a.id === o.agentId);
+  const blockedSelfActivate = o.proposedBy === me && !canSolo;
   return (
     <li className="card p-3" data-testid="standing-order">
       <div className="flex flex-wrap items-center gap-2">
@@ -141,7 +281,7 @@ function OrderRow({ o, me, post }: { o: Order; me: string; post: (path: string, 
         <div className="mt-2 space-y-2">
           <input className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder={o.status === 'ACTIVE' ? 'Reason (to pause or revoke)' : 'Note (optional)'} aria-label={`Note for ${o.name}`} />
           <div className="flex flex-wrap gap-2">
-            {o.status === 'PROPOSED' && <button className="btn primary" disabled={o.proposedBy === me} title={o.proposedBy === me ? 'A different person from the proposer must activate' : ''} onClick={() => post(`/api/autonomy/orders/${o.id}/activate`, { note }, 'Order activated.')}><Play size={14} /> Activate</button>}
+            {o.status === 'PROPOSED' && <button className="btn primary" disabled={blockedSelfActivate} title={blockedSelfActivate ? 'A different person from the proposer must activate' : canSolo && o.proposedBy === me ? 'CEO/Founder single-person activation' : ''} onClick={() => post(`/api/autonomy/orders/${o.id}/activate`, { note }, 'Order activated.')}><Play size={14} /> Activate</button>}
             {o.status === 'PAUSED' && <button className="btn primary" onClick={() => post(`/api/autonomy/orders/${o.id}/activate`, { note }, 'Order resumed.')}><Play size={14} /> Resume</button>}
             {o.status === 'ACTIVE' && <button className="btn primary" onClick={() => post(`/api/autonomy/orders/${o.id}/run`, {}, 'Run finished.')}><Rocket size={14} /> Run now</button>}
             {o.status === 'ACTIVE' && <button className="btn" disabled={note.trim().length < 5} onClick={() => post(`/api/autonomy/orders/${o.id}/pause`, { reason: note }, 'Order paused.').then(() => setNote(''))}><Pause size={14} /> Pause</button>}
@@ -153,7 +293,7 @@ function OrderRow({ o, me, post }: { o: Order; me: string; post: (path: string, 
   );
 }
 
-function NewOrder({ post }: { post: (path: string, body: unknown, ok: string) => Promise<boolean> }) {
+function NewOrder({ canSolo, post }: { canSolo: boolean; post: (path: string, body: unknown, ok: string) => Promise<boolean> }) {
   const [agentId, setAgentId] = useState(AGENTS[0]!.id);
   const [name, setName] = useState('');
   const [inputs, setInputs] = useState<Record<string, string>>({});
@@ -252,7 +392,7 @@ function NewOrder({ post }: { post: (path: string, body: unknown, ok: string) =>
           </div>
         )}
       </div>
-      <button className="btn primary mt-3" disabled={name.trim().length < 3} onClick={() => post('/api/autonomy/orders', { name, agentId, trigger, inputs: Object.fromEntries(Object.entries(inputs).filter(([, v]) => v)), maxRunsPerDay: runs, allowTaskInputs }, 'Proposed. The agent was dry-run and passed its tests. A different person now has to activate it.')}><Bot size={14} /> Propose order</button>
+      <button className="btn primary mt-3" disabled={name.trim().length < 3} onClick={() => post('/api/autonomy/orders', { name, agentId, trigger, inputs: Object.fromEntries(Object.entries(inputs).filter(([, v]) => v)), maxRunsPerDay: runs, allowTaskInputs }, canSolo ? 'Proposed & ready for your immediate activation.' : 'Proposed. The agent was dry-run and passed its tests. A different person now has to activate it.')}><Bot size={14} /> Propose order</button>
     </Card>
   );
 }

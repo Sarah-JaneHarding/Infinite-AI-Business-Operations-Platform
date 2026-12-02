@@ -38,6 +38,8 @@ import { PrWriter } from './src/connector/prWriter';
 import { loadSeed } from './src/oq/ingest';
 import { ingest as ingestOq } from './src/oq/ingest';
 import { REPO_SLUGS } from './src/oq/plan';
+import { platformRoutes } from './src/server/platformRoutes';
+import { genteamRoutes } from './src/server/genteamRoutes';
 
 const env = process.env;
 const REPO = env.ECOSYSTEM_REPO ?? 'Sarah-JaneHarding/infinite-ai-ecosystem';
@@ -97,19 +99,32 @@ const appendValidated = (collection: string, rec: Rec, actor: string) => serial(
   const v = await validateAppend(collection, rec, signingCtx(actor, false));
   store.append(collection, v);
 });
-let autonomy: AutonomyService;
-try {
-  autonomy = new AutonomyService({ env, store, runner: makeRunner({ store, appendValidated, hub, facts: () => ({ ...snapshotFacts(), ...(cache ? liveFacts(cache.status) : {}) }) }) });
-} catch (err) {
-  console.error(`FATAL: autonomy configuration: ${(err as Error).message}`);
-  process.exit(1);
-}
-
 let roles: RoleTable;
 try {
   roles = parseRoles(env.OPS_ROLES, auth);
 } catch (err) {
   console.error(`FATAL: ${(err as Error).message}`);
+  process.exit(1);
+}
+
+const canActorSoloActivate = (actor: string | null): boolean => {
+  if (!actor || actor.startsWith('auto:')) return false;
+  if (signing.mode === 'solo') return true;
+  if (roles !== null && roles.get(actor)?.has('officer')) return true;
+  if (auth.mode === 'users' && auth.users.length === 1 && auth.users[0]!.id === actor) return true;
+  return false;
+};
+
+let autonomy: AutonomyService;
+try {
+  autonomy = new AutonomyService({
+    env,
+    store,
+    allowSoloActivation: (actor) => canActorSoloActivate(actor),
+    runner: makeRunner({ store, appendValidated, hub, facts: () => ({ ...snapshotFacts(), ...(cache ? liveFacts(cache.status) : {}) }) }),
+  });
+} catch (err) {
+  console.error(`FATAL: autonomy configuration: ${(err as Error).message}`);
   process.exit(1);
 }
 const perMinute = Number(env.OPS_RATE_PER_MINUTE) > 0 ? Number(env.OPS_RATE_PER_MINUTE) : 300;
@@ -119,7 +134,7 @@ const pageLimit = pageLimiter(perMinute);
 const app = express();
 app.disable('x-powered-by');
 // Behind one reverse proxy, set OPS_TRUST_PROXY=1 so limits see the caller's address, not the proxy's.
-if (env.OPS_TRUST_PROXY === '1') app.set('trust proxy', 1);
+if (env.OPS_TRUST_PROXY === '1' || env.VERCEL === '1') app.set('trust proxy', 1);
 app.use(securityHeaders({ csp: env.NODE_ENV === 'production', hsts: env.OPS_HSTS === 'on' }));
 app.use('/api', limits.general); // before the webhook and health too: every API address is limited
 
@@ -151,7 +166,8 @@ app.get('/api/health', (_q, res) => res.json({
   webhook: Boolean(env.GITHUB_WEBHOOK_SECRET),
   inbound: (env.OPS_INBOUND_SECRET ?? '').length >= 16,
   calendarFeed: (env.OPS_CALENDAR_TOKEN ?? '').length >= 24,
-  outbound: parseAllowlist(env.OPS_OUTBOUND_ALLOWLIST).length > 0
+  outbound: parseAllowlist(env.OPS_OUTBOUND_ALLOWLIST).length > 0,
+  genspark: Boolean(env.GENSPARK_API_KEY?.trim() || env.GENSPARK_WORKSPACE_URL?.trim())
 }));
 
 // ---- webhook first: it needs the RAW body for the HMAC, and is authenticated by that signature ----
@@ -220,6 +236,7 @@ app.get('/api/whoami', (_q, res) => {
     mode: auth.mode,
     signing: { mode: signing.mode, waitMinutes: signing.waitMs / 60_000 },
     signer: actor !== null && signers.some((s) => s.id === actor),
+    canSoloActivate: canActorSoloActivate(actor),
     // Only the caller's own profession: never the registration text and never anyone else's entry.
     profession: actor !== null ? signers.find((s) => s.id === actor)?.profession : undefined
   });
@@ -318,6 +335,8 @@ app.use('/api', oqRoutes({ store, writer: prWriter, seed: oqSeed, repos: oqRepos
 
 // ---- autonomy: standing orders, runs by request, and the budgets. Agents only ever draft; people sign (docs/AUTONOMY.md). ----
 app.use('/api', autonomyRoutes(autonomy));
+app.use('/api', platformRoutes());
+app.use('/api', genteamRoutes({ store, env }));
 
 // ---- ledger: the server authors every entry (seq, hash, time), so the chain cannot fork or be forged ----
 app.post('/api/ledger', wrap(async (req, res) => {
@@ -370,6 +389,28 @@ app.use('/api', (err: unknown, _req: Request, res: Response, _next: NextFunction
   res.status(status).json({ error: status === 500 ? 'internal error' : (e.message ?? 'error') });
 });
 
+let seedPromise: Promise<void> | null = null;
+
+export function ensureSeeded(): Promise<void> {
+  if (env.OPS_SEED_ON_START === 'false') return Promise.resolve();
+  if (!seedPromise) {
+    const seedStore: Store = {
+      put: async (c, rec) => { store.append(c, rec as Rec); },
+      latest: <T,>(c: string) => [...new Map(store.list(c).map((r) => [String(r.id), r])).values()] as T[],
+      list: <T,>(c: string, where?: (r: Rec) => boolean) => (where ? store.list(c).filter(where) : [...store.list(c)]) as T[],
+    };
+    seedPromise = loadAll(seedStore, (p) => new Uint8Array(readFileSync(path.join(process.cwd(), p))))
+      .then((r) => {
+        console.log(`documents loaded: library ${r.library.written.length}, business plan ${r.businessPlan.written.length}, ecosystem ${r.ecosystem.written.length} (${r.ecosystem.refused.length} refused)`);
+        for (const x of r.ecosystem.refused) console.log(`  not loaded: ${x.name}: ${x.reason}`);
+      })
+      .catch((e) => {
+        console.error('document loading failed (the server keeps running):', (e as Error).message);
+      });
+  }
+  return seedPromise;
+}
+
 async function start() {
   if (env.NODE_ENV !== 'production') {
     let viteMiddleware: RequestHandler | null = null;
@@ -411,21 +452,12 @@ async function start() {
     console.log(`Infinite-AI Ops Platform on http://${HOST}:${PORT}  (repo: ${REPO}; auth: ${auth.mode}; autonomy: ${autonomy.enabled ? 'on' : 'off'})`);
     if (auth.mode === 'open') console.warn('WARNING: no users configured (OPS_USERS). Open dev mode: identity is self-declared and publishing is disabled.');
   });
-  if (env.OPS_SEED_ON_START !== 'false') {
-    // Loads the library, business plan and ecosystem documents without blocking startup.
-    const seedStore: Store = {
-      put: async (c, rec) => { store.append(c, rec as Rec); },
-      latest: <T,>(c: string) => [...new Map(store.list(c).map((r) => [String(r.id), r])).values()] as T[],
-      list: <T,>(c: string, where?: (r: Rec) => boolean) => (where ? store.list(c).filter(where) : [...store.list(c)]) as T[],
-    };
-    void loadAll(seedStore, (p) => new Uint8Array(readFileSync(path.join(process.cwd(), p))))
-      .then((r) => {
-        console.log(`documents loaded: library ${r.library.written.length}, business plan ${r.businessPlan.written.length}, ecosystem ${r.ecosystem.written.length} (${r.ecosystem.refused.length} refused)`);
-        for (const x of r.ecosystem.refused) console.log(`  not loaded: ${x.name}: ${x.reason}`);
-      })
-      .catch((e) => {
-        console.error('document loading failed (the server keeps running):', (e as Error).message);
-      });
-  }
+  void ensureSeeded();
 }
-start();
+
+if (env.VERCEL !== '1') {
+  void start();
+}
+
+export { app };
+export default app;

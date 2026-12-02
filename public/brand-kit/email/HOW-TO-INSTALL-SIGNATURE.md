@@ -1,6 +1,6 @@
 # Install your email signature
 
-Your business email is infinite-ai-ecosystem@protonmail.com (a Proton Mail address).
+Your business email is founders@infinite-ai.co.za (a domain-matched address).
 
 ## Proton Mail
 1. Open `email-signature-founder.html` in Chrome or Edge (keep the `images` folder beside it).

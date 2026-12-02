@@ -11,6 +11,7 @@ import { LIMITS, ModelRefused, checkModelOutput, checkRequest, checkToolResult, 
 import { ADAPTERS, SETUP, readOrder, readProviders, ProviderError, type ChatMessage, type ProviderConfig, type ProviderId, type ToolCall, type ToolResult } from './providers';
 import { TOOLS, TOOL_NAMES, executeTool, readReadable } from './tools';
 import { fallbackCopilot, getDeterministicRecommendations, type AgentRecommendationResult, type ToolInvocationRecord } from './local';
+import { buildDeterministicInterviewReply, type InterviewTurnResult } from '../../core/agentInterview';
 
 export interface HubStore extends LedgerStore { load(): Record<string, readonly Rec[]> }
 export interface HubOptions {
@@ -360,6 +361,109 @@ export class ModelHub {
       flags.push(...(exclude.length ? ['refresh_fallback'] : []), 'mixed_source');
     }
     return { agentId: agent.id, strategicRecommendations, recommendedInputs, complianceGuidance: strings(parsed.complianceGuidance, det.complianceGuidance), suggestedNextSteps: strings(parsed.suggestedNextSteps, det.suggestedNextSteps), toolsUsed: [], generatedWith: `${r.provider}:${r.model}`, draft: true, flags };
+  }
+
+  /** Conversational agent interview turn: de-identifies chat input, extracts structured agent inputs, and asks the next clarifying question. */
+  async interviewTurn(
+    agent: AgentContract,
+    opts: { taskName: string; userMessage: string; currentValues?: Record<string, unknown>; history?: { role: 'agent' | 'user'; text: string }[] },
+    actor: string | null,
+  ): Promise<InterviewTurnResult & { draft: true; flags: string[] }> {
+    const cleanValues = Object.fromEntries(
+      Object.entries(opts.currentValues ?? {})
+        .filter(([k, v]) => agent.inputs.some((i) => i.key === k) && typeof v === 'string')
+        .map(([k, v]) => [k, String(v).slice(0, 1200)]),
+    );
+    const history = (Array.isArray(opts.history) ? opts.history : [])
+      .slice(-LIMITS.maxHistory)
+      .map((m) => ({ role: (m?.role === 'user' ? 'user' : 'agent') as 'user' | 'agent', text: String(m?.text ?? '').slice(0, 1200) }));
+    const taskName = String(opts.taskName || `${agent.name} Standard Protocol`).slice(0, 140);
+    const userMessage = String(opts.userMessage || '').slice(0, 2000);
+
+    const provenance = await this.stamp(
+      [taskName, userMessage, ...Object.values(cleanValues), ...history.map((m) => m.text)],
+      [`agent-interview:${agent.id}`, `input:${actor ?? 'open'}`],
+      actor,
+      'recommend',
+      agent.purpose,
+    );
+
+    const det = buildDeterministicInterviewReply(agent, {
+      taskName,
+      userMessage,
+      currentValues: cleanValues,
+      history,
+    });
+
+    if (!this.ready().length) {
+      return { ...det, draft: true, flags: det.flags ?? ['deterministic'] };
+    }
+
+    const prompt = `You are ${agent.name} (${agent.id}) conducting a friendly, sharp conversational interview to collect task inputs.
+Task: ${taskName}
+Purpose: ${agent.purpose} · Framework: ${agent.framework}
+Schema of required/optional fields: ${JSON.stringify(agent.inputs.map((i) => ({ key: i.key, label: i.label, kind: i.kind, required: Boolean(i.required), options: i.options })))}
+Already collected field values: ${JSON.stringify(cleanValues)}
+User's latest message: ${JSON.stringify(userMessage)}
+Reply with ONLY a JSON object:
+{
+  "reply": string (conversational response acknowledging what was captured and asking for the next missing field or clarifying question; or confirming readiness),
+  "extractedInputs": { "<fieldKey>": string } (relevant field values extracted or drafted from the user's message; only valid keys from the schema above; never invent unverified figures/PII),
+  "clarifyingSummary": string (optional concise takeaway),
+  "quickReplies": string[] (2-3 short suggested user replies)
+}`;
+
+    const modelHistory = history.map((m) => ({ role: (m.role === 'user' ? 'user' : 'assistant') as 'user' | 'assistant', text: m.text }));
+    const r = await this.execute(
+      {
+        capability: 'recommend',
+        purpose: agent.purpose,
+        agentId: agent.id,
+        agentPurposes: agent.allowedPurposes,
+        agentProviders: agent.models,
+        system: 'You are a domain specialist conducting a conversational interview as a chatbot. Output only valid JSON matching the requested schema. Never include personal learner identifiers or fabricated numbers.',
+        prompt,
+        history: modelHistory,
+        provenance,
+        actor,
+        json: true,
+      },
+      false,
+    );
+
+    let parsed: Record<string, unknown>;
+    try {
+      parsed = JSON.parse(r.text.replace(/^```(?:json)?\s*|\s*```$/g, '')) as Record<string, unknown>;
+    } catch {
+      return { ...det, draft: true, flags: [...r.flags, 'model_reply_not_json', 'deterministic'] };
+    }
+
+    const rawExtracted = typeof parsed.extractedInputs === 'object' && parsed.extractedInputs !== null ? (parsed.extractedInputs as Record<string, unknown>) : {};
+    const extractedInputs: Record<string, string> = {};
+    for (const f of agent.inputs) {
+      const val = rawExtracted[f.key];
+      if (typeof val === 'string' && val.trim()) {
+        if (f.kind === 'select' && f.options?.length && !f.options.includes(val.trim())) continue;
+        extractedInputs[f.key] = val.trim().slice(0, 1500);
+      }
+    }
+    const merged = { ...cleanValues, ...extractedInputs };
+    const nextMissingKeys = agent.inputs.filter((f) => f.required && !merged[f.key]?.trim()).map((f) => f.key);
+    const reply = typeof parsed.reply === 'string' && parsed.reply.trim() ? parsed.reply.trim().slice(0, 2000) : det.reply;
+    const quickReplies = Array.isArray(parsed.quickReplies) && parsed.quickReplies.length
+      ? parsed.quickReplies.map((q) => String(q).slice(0, 100)).slice(0, 3)
+      : det.quickReplies;
+    return {
+      reply,
+      extractedInputs: Object.keys(extractedInputs).length ? extractedInputs : det.extractedInputs,
+      clarifyingSummary: typeof parsed.clarifyingSummary === 'string' ? parsed.clarifyingSummary.slice(0, 400) : det.clarifyingSummary,
+      nextMissingKeys,
+      readyToCompile: nextMissingKeys.length === 0,
+      quickReplies,
+      generatedWith: `${r.provider}:${r.model}`,
+      draft: true,
+      flags: [...r.flags],
+    };
   }
 
   /**

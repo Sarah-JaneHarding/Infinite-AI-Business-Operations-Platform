@@ -11,7 +11,8 @@ export const BRAND = {
   address: { street: '10 Jellicoe Street', town: 'Pinetown', province: 'KwaZulu-Natal', postcode: '3610', country: 'South Africa' },
   phone: '+27 611 939 620',
   phoneTel: '+27611939620',
-  email: 'infinite-ai-ecosystem@protonmail.com',
+  domain: 'infinite-ai.co.za',
+  email: 'founders@infinite-ai.co.za',
   founder: { name: 'Sarah-Jane Harding', title: 'Founder' },
   colours: {
     deepSpace: '#05070F', midnight: '#0C1224', plasmaCyan: '#5BC8EC', neuralViolet: '#8D6CFF', sparkGold: '#F5B841', iceWhite: '#E9F6FF',

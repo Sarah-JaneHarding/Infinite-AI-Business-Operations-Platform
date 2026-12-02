@@ -17,8 +17,8 @@
         {
           "ext": "html",
           "path": "legal/lib-msa.html",
-          "sha256": "55007d5bc596c9bd2142a6bd389e02c8bab126396deb902e01755f7d4ffa9fa7",
-          "bytes": 15374
+          "sha256": "64a152ee4ea019848d099632a7249879c7d8dc901ed402e0d63821049f6f9b1e",
+          "bytes": 15364
         },
         {
           "ext": "md",
@@ -35,8 +35,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-msa.docx",
-          "sha256": "238215785854ac1513bbc4b809016a9c774f88b0ed4ecd55da8e175da5fb53f2",
-          "bytes": 20420
+          "sha256": "566a180b690c217646023b4ff161ccbcd0e468d8cfb721bc51b90f7a2d6fa83d",
+          "bytes": 19946
         }
       ]
     },
@@ -54,8 +54,8 @@
         {
           "ext": "html",
           "path": "sales/lib-order-form.html",
-          "sha256": "9016868bea35044c4a17588940694903253b49a0ae1a7c02bc8ec00e02a7745d",
-          "bytes": 13275
+          "sha256": "71680fbddd1ac4f12b78b57ab15a6bc8c5f183ce03f0e852daba0a81dcf2e429",
+          "bytes": 13265
         },
         {
           "ext": "md",
@@ -72,8 +72,8 @@
         {
           "ext": "docx",
           "path": "sales/lib-order-form.docx",
-          "sha256": "ad8373996858ea4a27d9b51c8052de1db867ad43d7aa7722d6da56cd8416ea22",
-          "bytes": 19338
+          "sha256": "769d582c48a36e6b5ee54c603958caadd2f0f11aa117aa6dd90ae1da6360f141",
+          "bytes": 18840
         }
       ]
     },
@@ -92,8 +92,8 @@
         {
           "ext": "html",
           "path": "legal/lib-dpa.html",
-          "sha256": "367a8dd304f9d382abbf764a267068c91a80c3e15e4503fe76ea779c2944459d",
-          "bytes": 14707
+          "sha256": "32567cb9b9131f955b63ea10939478b10b9d5d1046f9cb6191fe8dc98f28084d",
+          "bytes": 14697
         },
         {
           "ext": "md",
@@ -110,8 +110,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-dpa.docx",
-          "sha256": "79b8e30430a27073b137976de2f6a032fc0b9116469eef5500dc7f0c9202c376",
-          "bytes": 19946
+          "sha256": "ed3c4c568d105ff40c7c0bf6663831d6f19b55128dad5bb60034b0cdf9c926e1",
+          "bytes": 19462
         }
       ]
     },
@@ -129,8 +129,8 @@
         {
           "ext": "html",
           "path": "support/lib-sla.html",
-          "sha256": "76d214f20bab96fa06ca11aa2d5a6eef7b8322b0e9f990d57d263ea00f44d1ef",
-          "bytes": 13199
+          "sha256": "6cd96515b685d89f93197fefdf3d9315424d68bc4b28c44d8ab390427d2b424b",
+          "bytes": 13189
         },
         {
           "ext": "md",
@@ -147,8 +147,8 @@
         {
           "ext": "docx",
           "path": "support/lib-sla.docx",
-          "sha256": "907a0c0ca7c1447987df6c782756ff68bbe704dbfa954a056d46b38fe8fcab94",
-          "bytes": 19374
+          "sha256": "4f40546890a17afa6501469ce2e1eaf160b1dc3516f4638ec780798ef831ec1c",
+          "bytes": 18884
         }
       ]
     },
@@ -167,8 +167,8 @@
         {
           "ext": "html",
           "path": "sales/lib-pilot-agreement.html",
-          "sha256": "bbc7f9dd1a227b6d27d2b5b6b48a6f29cc52bde454e4cdb54ace73da1546d2ec",
-          "bytes": 12980
+          "sha256": "abd502e845e1bf0c94e4a3897751b52819325e25b2af3d0bd49b08d067dc4e67",
+          "bytes": 12970
         },
         {
           "ext": "md",
@@ -185,8 +185,8 @@
         {
           "ext": "docx",
           "path": "sales/lib-pilot-agreement.docx",
-          "sha256": "582bd709951d9da57059c8c55f3777b0c76dd54ac6257b4bb4dc4549b9a2af9c",
-          "bytes": 19305
+          "sha256": "bc77a3be3784fc53f099038948ac67949008df261e97b536e84c4fa2ad097af9",
+          "bytes": 18807
         }
       ]
     },
@@ -204,8 +204,8 @@
         {
           "ext": "html",
           "path": "legal/lib-aup.html",
-          "sha256": "00f76bb349970aec035d5f00bb428760ca6414b789c890db7a2b92cb55b00040",
-          "bytes": 12585
+          "sha256": "99c6b0d3179bdeb4279f8b397a3a8b3d38f3dad3209d8b9bd45d4f11959e2bc7",
+          "bytes": 12575
         },
         {
           "ext": "md",
@@ -222,8 +222,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-aup.docx",
-          "sha256": "e5238743fd908135bca85771ab022af783a2eea518f3dea25c310197d8843224",
-          "bytes": 19116
+          "sha256": "f5a2c844a7ac0bd914282ae77016c99670cb7b96ce7de620c2fc2969509536b8",
+          "bytes": 18614
         }
       ]
     },
@@ -243,8 +243,8 @@
         {
           "ext": "html",
           "path": "legal/lib-terms-of-use.html",
-          "sha256": "839e38739eafc72d59ffe1c080d1c8ae9dce3d80295acae11ac6ded0bada4c49",
-          "bytes": 12522
+          "sha256": "7197e6e552dbba2cadec74924fc59ad4229ffe3f093e7490ff1b7848d6106349",
+          "bytes": 12512
         },
         {
           "ext": "md",
@@ -261,8 +261,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-terms-of-use.docx",
-          "sha256": "dd36036de0cffcebc5a7904c69a92ceed19cbc61a4930bcda5f9e2234c9286a8",
-          "bytes": 19049
+          "sha256": "c45ece9550755a05eb6253d8d18b07045d79d6077448eb8b198365dc523706b6",
+          "bytes": 18534
         }
       ]
     },
@@ -280,8 +280,8 @@
         {
           "ext": "html",
           "path": "legal/lib-nda.html",
-          "sha256": "92790dd26a2f1de7e88c3f8dd66e0e29323820088ab100139a0f08e99d05dc02",
-          "bytes": 12596
+          "sha256": "42d82a1a269673ca3a007a62bae3f4dd530566dfb63c90a05e5abc5970f80547",
+          "bytes": 12586
         },
         {
           "ext": "md",
@@ -298,8 +298,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-nda.docx",
-          "sha256": "12141088532ff8e25c721fdf35970bacb6d096293573a14e43a9623fbda11bf6",
-          "bytes": 19101
+          "sha256": "be267c3a4f99f846ce8f065993290dfe7bd14b2bccf8dd1469720ee329a721b5",
+          "bytes": 18602
         }
       ]
     },
@@ -318,8 +318,8 @@
         {
           "ext": "html",
           "path": "sales/lib-partner-agreement.html",
-          "sha256": "18a449823c503794d0bcf8f25ca82accf5d6ca8f96dfa3826ddecd6b497906b0",
-          "bytes": 12719
+          "sha256": "7660b2031b872f81511cca92d38c69e747194e5e6a66c5682547972cb970e68c",
+          "bytes": 12709
         },
         {
           "ext": "md",
@@ -336,8 +336,8 @@
         {
           "ext": "docx",
           "path": "sales/lib-partner-agreement.docx",
-          "sha256": "1f1e82be5d85e93bdcdb5262bace8a1f3fe3bf15922664c35d52738ad6d55eab",
-          "bytes": 19207
+          "sha256": "3f0c758186d1cb58895cc6779355ece7b62fb21b3df8e3f2b4dee7a3b18cf17d",
+          "bytes": 18706
         }
       ]
     },
@@ -353,8 +353,8 @@
         {
           "ext": "html",
           "path": "legal/lib-variation.html",
-          "sha256": "221ecec0f82b19f3ecbb792ee9e19a5baeab509e876d26cd51e57722ec4bcb71",
-          "bytes": 12288
+          "sha256": "cdcd6c87ed6ce72ee483ca0924eec2283f6fa76ca18f96373e36f75c090fb9ae",
+          "bytes": 12278
         },
         {
           "ext": "md",
@@ -371,8 +371,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-variation.docx",
-          "sha256": "9e030a8ca7fa3899db372ef1b8c9039cb4bbe03d8f0ea356e36de737738b47cc",
-          "bytes": 18909
+          "sha256": "449ee2900e574c66cc9034ba762505f5927e4c72ef9c37a29761ed0b94bbfdd4",
+          "bytes": 18400
         }
       ]
     },
@@ -388,8 +388,8 @@
         {
           "ext": "html",
           "path": "success/lib-cancellation-notice.html",
-          "sha256": "9683726293dc74681334166c26d7738ca8dfe14f29fa33ff2092512b5bb6cf56",
-          "bytes": 12138
+          "sha256": "d348ec38ecd7c3bb03ad67983d6e91741c2486692ce110399549be49d531206e",
+          "bytes": 12128
         },
         {
           "ext": "md",
@@ -406,8 +406,8 @@
         {
           "ext": "docx",
           "path": "success/lib-cancellation-notice.docx",
-          "sha256": "cca97eb9bc6645526884539edfa1a5668dacb84a1440b4867af6960ec43a4313",
-          "bytes": 18866
+          "sha256": "7dbbc0850f8e125c10ac2f7c3801b86a848fdaca0d170c78251599163f830fbe",
+          "bytes": 18352
         }
       ]
     },
@@ -425,8 +425,8 @@
         {
           "ext": "html",
           "path": "legal/lib-data-return-erasure.html",
-          "sha256": "0f2c96800919350aa9f0601647e770a82c9a3f264812d069721ef2e1f5748eba",
-          "bytes": 12908
+          "sha256": "6f904cac431fab9acea1ee860112786e98afb50d73b7c8fe351ea78387dfd0ff",
+          "bytes": 12898
         },
         {
           "ext": "md",
@@ -443,8 +443,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-data-return-erasure.docx",
-          "sha256": "722448077c85781b350a22de7b9e579264af9467c6dbb04aa0bfca45fa8b0163",
-          "bytes": 19173
+          "sha256": "dcf3aafc39cd043422740f15c8430c0b59f85bd03f86c3fa85a70f4fcbc8e14f",
+          "bytes": 18674
         }
       ]
     },
@@ -462,8 +462,8 @@
         {
           "ext": "html",
           "path": "legal/lib-privacy-notice.html",
-          "sha256": "dc2f2517b9a8bcf8e3ef2a637b62d096a8e67075329c98bd669515119c064e1a",
-          "bytes": 13093
+          "sha256": "79eff3b0b18ef9ed491d498b25e5eb3cbe16232b322351abf6ad628e4187aa9b",
+          "bytes": 13083
         },
         {
           "ext": "md",
@@ -480,8 +480,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-privacy-notice.docx",
-          "sha256": "d156981ffa562718a2393f95a1d5704ed28590e69be6bb70686cadd649e342ea",
-          "bytes": 19393
+          "sha256": "4ae2265dcffb3b981ad6e2c5b83d9b0b42a717d9fc178cbc64500ee6f6ea1b09",
+          "bytes": 18902
         }
       ]
     },
@@ -500,8 +500,8 @@
         {
           "ext": "html",
           "path": "success/lib-parent-info-letter.html",
-          "sha256": "5f4dc1d1423c7b0a4bbef6571b405c7c255d61163fb5ac305f520a465f10a048",
-          "bytes": 13006
+          "sha256": "51fc910dfcc49d46115a1519c31910b0876ec7e0e1269fd71a61bc70ae35bc09",
+          "bytes": 12996
         },
         {
           "ext": "md",
@@ -518,8 +518,8 @@
         {
           "ext": "docx",
           "path": "success/lib-parent-info-letter.docx",
-          "sha256": "cfd1cf49b895c733965ffb51301548faa56e188a0e26c884e2a9049266149d1f",
-          "bytes": 19362
+          "sha256": "f85a7e1e7e5e0c7c2675bd85767effd8e433aac8ab3da1098a0b14c1b5c75f3a",
+          "bytes": 18870
         }
       ]
     },
@@ -537,8 +537,8 @@
         {
           "ext": "html",
           "path": "legal/lib-consent-withdrawal.html",
-          "sha256": "d1a7057e166427b25e19bfe8788eed980f13c40d247b77e8a3976a0d76f18b15",
-          "bytes": 12242
+          "sha256": "20019769d5484a78e011e43a8fbb356c62c867999d01470f5d8c7fbcc79fc04c",
+          "bytes": 12232
         },
         {
           "ext": "md",
@@ -555,8 +555,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-consent-withdrawal.docx",
-          "sha256": "2f87f8eb63b96156cad25f577e3c4c12f46d2b897f84d57127c1e42522d18eec",
-          "bytes": 18940
+          "sha256": "48aecbc066ea22c1f7b99e8ad12f97bb2a4935b2ea03b74b586a42f49c4c6dc8",
+          "bytes": 18438
         }
       ]
     },
@@ -575,8 +575,8 @@
         {
           "ext": "html",
           "path": "legal/lib-dsr-form.html",
-          "sha256": "25913d09e3b7a4ff4e40d744ec6555631e6b9868938ebeca99f09359d4e31adc",
-          "bytes": 12470
+          "sha256": "9a27c4926eaf68525f0454bd3635ef2ad10db0bf74450fce16523d5d05668cb3",
+          "bytes": 12460
         },
         {
           "ext": "md",
@@ -593,8 +593,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-dsr-form.docx",
-          "sha256": "5fd044df125a098ed1f864fc6f8945889b3813a853b19ee7dea8f415055a8119",
-          "bytes": 19058
+          "sha256": "261f972d5ca0b85fc0ee86af4cdcb10021be07a6e251a066790d455318509af9",
+          "bytes": 18555
         }
       ]
     },
@@ -612,8 +612,8 @@
         {
           "ext": "html",
           "path": "legal/lib-dsr-sop.html",
-          "sha256": "8e454d708384420d5e578d37f82435d773e0f61788c776d5fb3a24040bfce289",
-          "bytes": 12983
+          "sha256": "c687c6e8532763e866ba05b2d6b076c2a16d17598a8ca8ccb8bc062700b06dda",
+          "bytes": 12973
         },
         {
           "ext": "md",
@@ -630,8 +630,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-dsr-sop.docx",
-          "sha256": "87632a902a7ce6cc7ad51b86891a921b88a279e801a4cfe2c2b8e7a3ba7e0e26",
-          "bytes": 19314
+          "sha256": "b4e39a4ca3e96d5255a25a26f0d1cea374c1ea1535f9f7fb681af5761059f5c9",
+          "bytes": 18813
         }
       ]
     },
@@ -649,8 +649,8 @@
         {
           "ext": "html",
           "path": "security/lib-breach-sop.html",
-          "sha256": "f346610a98c309ecf908de48b54de8ee5a2891d3a935adb3d5c75db78a827fd6",
-          "bytes": 13116
+          "sha256": "d8a04e5e8a929b8c49bf42bb6201bf5d3557c3339eacd700ffeaccf7ff4d171d",
+          "bytes": 13106
         },
         {
           "ext": "md",
@@ -667,8 +667,8 @@
         {
           "ext": "docx",
           "path": "security/lib-breach-sop.docx",
-          "sha256": "0f393e3958c5929d0bcdb96ac7132f0c2ec18e09875b3b668a15289b0a4c0965",
-          "bytes": 19444
+          "sha256": "8818069e4031b36342f11ae70e48babc0e941c6b928ccc7167d2dfafcb62ec04",
+          "bytes": 18943
         }
       ]
     },
@@ -686,8 +686,8 @@
         {
           "ext": "html",
           "path": "security/lib-breach-notice-school.html",
-          "sha256": "0998b639d0fefef77aabb9bcd89a28bc1c21ce8e2129bd2aeb935a5a233ed783",
-          "bytes": 12402
+          "sha256": "0fa286e97ae37697b4673a6b34aa857290bfe96e6d3ff6803a5310d86eafdd8f",
+          "bytes": 12392
         },
         {
           "ext": "md",
@@ -704,8 +704,8 @@
         {
           "ext": "docx",
           "path": "security/lib-breach-notice-school.docx",
-          "sha256": "1d8a3fd6b86ae21ae202f2361e1710264c7241671915ae3bf1d0760adfefc6b6",
-          "bytes": 19008
+          "sha256": "29876097290d06079ba26d133870f7e05eacdee3c2e007d4abdfb666aef49677",
+          "bytes": 18510
         }
       ]
     },
@@ -723,8 +723,8 @@
         {
           "ext": "html",
           "path": "legal/lib-breach-notice-regulator.html",
-          "sha256": "7c9974153c4c2ed8a9310ff9b4f542a2b42df67b453889041894f72218576f05",
-          "bytes": 12387
+          "sha256": "8ca4a8d5bb87ee1a48ed9d0b492b8c81ffccc0c21976d39148c9c46fa331ebfd",
+          "bytes": 12377
         },
         {
           "ext": "md",
@@ -741,8 +741,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-breach-notice-regulator.docx",
-          "sha256": "8d0e31d24c2416ca84a840e30f28dd2ee434ebf4228253eed5652586f1525a29",
-          "bytes": 19007
+          "sha256": "bc6965d5da266ea363feb09fb1c3371e9745eb01d3c8caa4b9e7a79dd0bb3930",
+          "bytes": 18507
         }
       ]
     },
@@ -760,8 +760,8 @@
         {
           "ext": "html",
           "path": "legal/lib-breach-notice-subjects.html",
-          "sha256": "e6af0625ed6f9eee0b0bd47dc9047f7c1adb5a711b58a0fa37218be2aef2b07c",
-          "bytes": 12055
+          "sha256": "a3c1ad3b61ba4ff7fa404bb379f762ffa6d63bffb9cf436bca49be10789123d5",
+          "bytes": 12045
         },
         {
           "ext": "md",
@@ -778,8 +778,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-breach-notice-subjects.docx",
-          "sha256": "f019172240afb4d780a205004be810ed550f9b0c13be7084f651bee652e197e1",
-          "bytes": 18835
+          "sha256": "57a4d2e79075808f5f8647a80682676178069afa9cf267bf275cd35e2692e6eb",
+          "bytes": 18330
         }
       ]
     },
@@ -797,8 +797,8 @@
         {
           "ext": "html",
           "path": "legal/lib-info-officer-appointment.html",
-          "sha256": "ec45b71d1df248ae1b368490107f35dd802b9e67ffc2de8c4efd14041969e91a",
-          "bytes": 12251
+          "sha256": "58d699a4db05ec47c91c46e210e1bc7ea9a31fefee42fcca7a5dea40098b5f30",
+          "bytes": 12241
         },
         {
           "ext": "md",
@@ -815,8 +815,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-info-officer-appointment.docx",
-          "sha256": "f469608ef5894572721d7e05a94f4d81c426f1a53843e81aba03dd2a342a8385",
-          "bytes": 18879
+          "sha256": "fa6b711b95983abb3b4e6533844cab94cb4e72519faf7b103833d7f90bd1f127",
+          "bytes": 18371
         }
       ]
     },
@@ -834,8 +834,8 @@
         {
           "ext": "html",
           "path": "legal/lib-paia-manual.html",
-          "sha256": "6e474fcbb1d6860a06b81a5e1c6e596df9813cf2dac1b845c3725a0798c1d2ea",
-          "bytes": 12574
+          "sha256": "e6dbfac8812054a59ffeed8519d441173498b493a889628e899627a1e24e4257",
+          "bytes": 12564
         },
         {
           "ext": "md",
@@ -852,8 +852,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-paia-manual.docx",
-          "sha256": "74191eb19b256e39c15f634387a4f36f278bd7ba9480f59610686fd90b347323",
-          "bytes": 19066
+          "sha256": "e2250ae7b2ddc9bb21457f6b452a7c8a2abb6c3bbc9016a1e7ee605b30cdd87c",
+          "bytes": 18567
         }
       ]
     },
@@ -871,8 +871,8 @@
         {
           "ext": "html",
           "path": "legal/lib-dpia.html",
-          "sha256": "579a8372a67100fe372e86627c589fa0dc66ca7000a7fedb6fd32a19fa735917",
-          "bytes": 12495
+          "sha256": "e9092d632301db0877ac343fb68813242e694d39a27dfe0a97f709ece3744019",
+          "bytes": 12485
         },
         {
           "ext": "md",
@@ -889,8 +889,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-dpia.docx",
-          "sha256": "691eaa3bfd9c053325d2dfabdb9d2f78ebd78e4c87a4b334babb0573ca843ac3",
-          "bytes": 19049
+          "sha256": "bcb3cfbf29d99376788bf223f8e61c1aba477887606606665263c982dc7a93a6",
+          "bytes": 18554
         }
       ]
     },
@@ -908,8 +908,8 @@
         {
           "ext": "html",
           "path": "legal/lib-popia-checklist.html",
-          "sha256": "b192248654afd2ad964e50139b6d160fb804c8bb1446bd700925ca836ef51166",
-          "bytes": 12468
+          "sha256": "782b020e2f2f1c204c43f20a9ebc51f75163e9a50cd5dab8282cdcc642cfea4a",
+          "bytes": 12458
         },
         {
           "ext": "md",
@@ -926,8 +926,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-popia-checklist.docx",
-          "sha256": "c4d9df6e60a00ef8547f9a1dfcf365f3e06c70669725d0ea12e775631e6a0d83",
-          "bytes": 18980
+          "sha256": "10519a2db10aa1d0cb51b9500b45985aec645fd7c4060ff4d6a6ba8f25d71320",
+          "bytes": 18481
         }
       ]
     },
@@ -945,8 +945,8 @@
         {
           "ext": "html",
           "path": "legal/lib-retention-policy.html",
-          "sha256": "d1f3a08c666d307d47207802fed404fd84807f940969cbc3fc828687ffeeb9b7",
-          "bytes": 13101
+          "sha256": "228ec85038ae9d564b7b8db258c598f5f93a6006f114a4680324c995ea32cb4f",
+          "bytes": 13091
         },
         {
           "ext": "md",
@@ -963,8 +963,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-retention-policy.docx",
-          "sha256": "e2048e5cb4d238f4666319eeb90b5733c14f3aaac3cd47fe4801f8bcc41a26c9",
-          "bytes": 19090
+          "sha256": "7a1ed98453d0a5faffe69ed52341902cada6a68f3c8c48322eadf7ff64eef1f8",
+          "bytes": 18594
         }
       ]
     },
@@ -982,8 +982,8 @@
         {
           "ext": "html",
           "path": "security/lib-ai-use-policy.html",
-          "sha256": "1a6d4fb21d70dac451ea979aebba89ff2f82d3c8bec37f46de3efcb992bbe720",
-          "bytes": 12465
+          "sha256": "44ff57716d00fc33f48290f0de2a1adfcf60d7b8c410cdcb71e91a23e3f13a63",
+          "bytes": 12455
         },
         {
           "ext": "md",
@@ -1000,8 +1000,8 @@
         {
           "ext": "docx",
           "path": "security/lib-ai-use-policy.docx",
-          "sha256": "1f2afa23e4d4ae7c79f4a21ba6a610782c38d788c2805783b729f3dec2f074ad",
-          "bytes": 19008
+          "sha256": "d0800d68c35372600132bbde3319d3bde028f567341877369c3cadfeb5ee0609",
+          "bytes": 18501
         }
       ]
     },
@@ -1019,8 +1019,8 @@
         {
           "ext": "html",
           "path": "legal/lib-learner-data-policy.html",
-          "sha256": "3233bedeeb0c66ce0220bc69adbec32f505fded69cf0251ddf6e5941007b08cc",
-          "bytes": 12016
+          "sha256": "59856aee9f0c7902f9dc2b4bd096ddd1ffaecb4e7e99de14bdcdafd36606ddc3",
+          "bytes": 12006
         },
         {
           "ext": "md",
@@ -1037,8 +1037,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-learner-data-policy.docx",
-          "sha256": "b1fc0ec60d485433e8ee04af609d101734cb9ffa7cdae21f5c0a21e196e5572b",
-          "bytes": 18796
+          "sha256": "35b9ad03d09b8e32d0be980058b716cce88996f6d7bd955b031d23a618852c54",
+          "bytes": 18289
         }
       ]
     },
@@ -1056,8 +1056,8 @@
         {
           "ext": "html",
           "path": "support/lib-complaints-policy.html",
-          "sha256": "0b7c911f5b720feee04d0c927ed43cebaeb336c88bff1dfdae6dd93f8ba041ee",
-          "bytes": 12319
+          "sha256": "57fd455769d3ec11c74bff01a2fe613742579377c3460b2a50c4e05acabca75f",
+          "bytes": 12309
         },
         {
           "ext": "md",
@@ -1074,8 +1074,8 @@
         {
           "ext": "docx",
           "path": "support/lib-complaints-policy.docx",
-          "sha256": "dcdd62e435885f39d9aabb6cb4a3eae574bbcca2520d1c3485c4eb0b2df619be",
-          "bytes": 18993
+          "sha256": "d92d827656b0e43c50b520a426aa69f86d4abb04606b7fd75424827768897e79",
+          "bytes": 18495
         }
       ]
     },
@@ -1093,8 +1093,8 @@
         {
           "ext": "html",
           "path": "support/lib-safeguarding-sop.html",
-          "sha256": "9ca681ba9eef8eaa19669c2e3584e89a129d4e8bf32c841d62278c103036b49a",
-          "bytes": 12559
+          "sha256": "678304d9100370a542004527c81c1639b6b885de44440ea0bd44cc9dcd3e6bd7",
+          "bytes": 12549
         },
         {
           "ext": "md",
@@ -1111,8 +1111,8 @@
         {
           "ext": "docx",
           "path": "support/lib-safeguarding-sop.docx",
-          "sha256": "5b47303df280644ab4620dc0611bae7f995e5aa766c52ae36870b44dea4fecf2",
-          "bytes": 19079
+          "sha256": "aec8df17c0603dfbd89f82e9527a610e7dc87839ede6eae4faab76ecc88fa387",
+          "bytes": 18565
         }
       ]
     },
@@ -1130,8 +1130,8 @@
         {
           "ext": "html",
           "path": "legal/lib-coi-declaration.html",
-          "sha256": "a28858addb515ea3dfe9a5d9c7ed6a6e09a07e9bb6dddb0711e0516965ab0426",
-          "bytes": 11980
+          "sha256": "6eae9ef0e80a9e5242443fb7e36aa8fc873d803cd70236285325848f57da379f",
+          "bytes": 11970
         },
         {
           "ext": "md",
@@ -1148,8 +1148,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-coi-declaration.docx",
-          "sha256": "067a5ee537ba626dc3cd922a6a1894b6f85882309da74d47fe0dd658f2ac2837",
-          "bytes": 18844
+          "sha256": "6bd622db3397610f9909a347a7e1c9620624ae268afafff3dcf881da94360d08",
+          "bytes": 18335
         }
       ]
     },
@@ -1165,8 +1165,8 @@
         {
           "ext": "html",
           "path": "executive/lib-delegation-matrix.html",
-          "sha256": "4f53e2e58e5a9e7c5e2f31d497218c113a08b27a9ad48be7f01ef813f9e5b2fe",
-          "bytes": 12232
+          "sha256": "64f4181fa91c34fb05bcf65d4e95cf0886fcab03e59fe471ba28f3d08d12321e",
+          "bytes": 12222
         },
         {
           "ext": "md",
@@ -1183,8 +1183,8 @@
         {
           "ext": "docx",
           "path": "executive/lib-delegation-matrix.docx",
-          "sha256": "468e83d11c68b1b53bdf2c4c8f2da3391c39b0a1d80f4efd919ae0132869dba0",
-          "bytes": 18897
+          "sha256": "a31603d382ab567749e5a9e2d9e860a99d46cb43f99eb0960c19e43cd4b15a8a",
+          "bytes": 18393
         }
       ]
     },
@@ -1202,8 +1202,8 @@
         {
           "ext": "html",
           "path": "executive/lib-board-resolution.html",
-          "sha256": "9919fd46a62add42376dd62e2eaf655cc4e18964864543fc3450172d7035f2ad",
-          "bytes": 12118
+          "sha256": "9a83176918fe13103cb3ce31198eca8c2eb62e8495e2045610db24f5e9eef64a",
+          "bytes": 12108
         },
         {
           "ext": "md",
@@ -1220,8 +1220,8 @@
         {
           "ext": "docx",
           "path": "executive/lib-board-resolution.docx",
-          "sha256": "f1a8d79dcb024c9f8d94e24d43286daf846b8f8d68ab535744927a7da42eead4",
-          "bytes": 18891
+          "sha256": "d856e80fc1ed579b27c4a66d74fa0874551e6d4ca72f9c602e0722bb67c31350",
+          "bytes": 18389
         }
       ]
     },
@@ -1237,8 +1237,8 @@
         {
           "ext": "html",
           "path": "sales/lib-pricing-calculator.html",
-          "sha256": "47157507d76c45c2cd6d92f7abafb11c3c4a6ffc799c4a7a29e723322eceae70",
-          "bytes": 11957
+          "sha256": "c7d2def9e849d6961c596fee87641c89ffe963f29076218f80fbc8a8f513df3f",
+          "bytes": 11947
         },
         {
           "ext": "md",
@@ -1255,13 +1255,13 @@
         {
           "ext": "docx",
           "path": "sales/lib-pricing-calculator.docx",
-          "sha256": "64f792b554dc01e3b8cbf1ab0c02250c02aacaf8c5ec141e417a640abc1757ad",
-          "bytes": 18825
+          "sha256": "e809c4393676d2064dbdccce2869de0b26433d875c4cbaf3a069abfab851973c",
+          "bytes": 18316
         },
         {
           "ext": "xlsx",
           "path": "sales/lib-pricing-calculator.xlsx",
-          "sha256": "24fdc6d5e4f3aa53f47510bd0b086ec3d934aa52fe56e54cffcb92c4da92c485",
+          "sha256": "6949b9c651cdb9e60809de2ad3a3adbb22e680884f2c1aa2004a78b706b44075",
           "bytes": 8581
         }
       ]
@@ -1280,8 +1280,8 @@
         {
           "ext": "html",
           "path": "finance/lib-tax-invoice.html",
-          "sha256": "a7fab6f02582645fa41283cf245955887565e80d57f9a434a8a339840c1e065e",
-          "bytes": 13047
+          "sha256": "193e54017b159a47929c03f2439fb560ab144661be0755756e0a0ca9d6297116",
+          "bytes": 13037
         },
         {
           "ext": "md",
@@ -1298,8 +1298,8 @@
         {
           "ext": "docx",
           "path": "finance/lib-tax-invoice.docx",
-          "sha256": "544df559dfec3a1bb17c4dc4c1715f87827116370304c96f15105bc42aa06235",
-          "bytes": 19253
+          "sha256": "e1ddc5c16ca88714e9e4eeafaee6a261198ca3daa5dcef8b97ad6ac4af761241",
+          "bytes": 18758
         }
       ]
     },
@@ -1317,8 +1317,8 @@
         {
           "ext": "html",
           "path": "finance/lib-credit-note.html",
-          "sha256": "2275ee413f73a9efda4913838e63e6f82b7309cf82a3bab86e8d279dcce53f42",
-          "bytes": 12231
+          "sha256": "412ffbabd9fd5e140c3ac5f80609736616a362f509f92878e8bb96493a779fb7",
+          "bytes": 12221
         },
         {
           "ext": "md",
@@ -1335,8 +1335,8 @@
         {
           "ext": "docx",
           "path": "finance/lib-credit-note.docx",
-          "sha256": "cda6ee7c479931149ec2cb6633756083ba3cd9455bd3f23dd97f7b5c1235cdcd",
-          "bytes": 18908
+          "sha256": "ef266f546070a6b1957812205900f323f3d8f27711467a4c03ecebcf1338db4b",
+          "bytes": 18404
         }
       ]
     },
@@ -1352,8 +1352,8 @@
         {
           "ext": "html",
           "path": "finance/lib-statement-of-account.html",
-          "sha256": "fb4cdf3324cbc7b67f841404164fefae4d8a6eeea7faec12a36fbbdceae2b3cf",
-          "bytes": 12200
+          "sha256": "3a0eb5b2bcebe8bbb1d56e58547a81301c58a5cb671106cebf5a74394ffef94f",
+          "bytes": 12190
         },
         {
           "ext": "md",
@@ -1370,8 +1370,8 @@
         {
           "ext": "docx",
           "path": "finance/lib-statement-of-account.docx",
-          "sha256": "638cd0c7939ae3d8069100a46260f5421dea9c6668ab93afd93aaef76c8f4d6e",
-          "bytes": 18761
+          "sha256": "ad7927001940a8e43baed62a21ea9bd63ad4d1ec2f014ab270453139381042d1",
+          "bytes": 18257
         }
       ]
     },
@@ -1387,8 +1387,8 @@
         {
           "ext": "html",
           "path": "finance/lib-expense-claim.html",
-          "sha256": "c79a54ab63b7b9d8a2acf31c08d20c0814a75853eac801b84c6ad21db2b6cf3c",
-          "bytes": 12138
+          "sha256": "eeeacf53251188cbc99772300f8ffc3995660cdfa696f1a00e3468f3a290653d",
+          "bytes": 12128
         },
         {
           "ext": "md",
@@ -1405,14 +1405,14 @@
         {
           "ext": "docx",
           "path": "finance/lib-expense-claim.docx",
-          "sha256": "bb1aee258a05fd2886562f873ba5c622f48ca2f129d4ee18da885e7e5ffbad42",
-          "bytes": 18767
+          "sha256": "a41f5d457eb7712462d158ec874d4077725fed849db3a9f2a0e3d7401330d96c",
+          "bytes": 18266
         },
         {
           "ext": "xlsx",
           "path": "finance/lib-expense-claim.xlsx",
-          "sha256": "4e491b0503ab104c1a4e7bf6f701bd42e0d133508708e682b4a437d2361bb817",
-          "bytes": 8772
+          "sha256": "138d7893db2467162b9e5c9d268b38ac8cb019461bd3efdb538ee1e2c7d28ed9",
+          "bytes": 8765
         }
       ]
     },
@@ -1428,8 +1428,8 @@
         {
           "ext": "html",
           "path": "procurement/lib-purchase-order.html",
-          "sha256": "97a762d148eabca53bf1692e2541bf1145b6151952b7b3db040a815d2cbda3ee",
-          "bytes": 11941
+          "sha256": "0b983d37bbafbb87fada71d0bc7948fc93abfeb2d95cdc9dccf283419153762a",
+          "bytes": 11931
         },
         {
           "ext": "md",
@@ -1446,8 +1446,8 @@
         {
           "ext": "docx",
           "path": "procurement/lib-purchase-order.docx",
-          "sha256": "a93c39ff1c74da3da9db8b2f4d546020f68bb526df759c5400fd8a52e1c7c85b",
-          "bytes": 18712
+          "sha256": "e5f8628f2ea4383fe88d82384229d7c7940ca08f6e0e5a1c26572dda412ad07e",
+          "bytes": 18208
         }
       ]
     },
@@ -1463,8 +1463,8 @@
         {
           "ext": "html",
           "path": "finance/lib-payment-requisition.html",
-          "sha256": "275575cd130f02b2b348fa44bc2a87b3310b15731d2c44ec1d6ccae74b779a96",
-          "bytes": 11907
+          "sha256": "97ca1f2061ec5d4077fc5fd680d8a515e9881ae620a0c392c6b30f55eedef1c9",
+          "bytes": 11897
         },
         {
           "ext": "md",
@@ -1481,8 +1481,8 @@
         {
           "ext": "docx",
           "path": "finance/lib-payment-requisition.docx",
-          "sha256": "06868d7c9aa57a832f103d7547176b461723a4561e09bc2e1ca1f72f4950060f",
-          "bytes": 18643
+          "sha256": "0c717042bbaf0ed7b75879fd102e4de229a9dce24d221b896f0ef20cdc01259f",
+          "bytes": 18131
         }
       ]
     },
@@ -1500,8 +1500,8 @@
         {
           "ext": "html",
           "path": "procurement/lib-supplier-onboarding.html",
-          "sha256": "40ee1b251b810b8fa09f017b5ca438d901081dd4ac55c16b218dbaac487b692b",
-          "bytes": 12252
+          "sha256": "23145996305318ec2e6070985d45a162a04497aa0948545eff668382b9e0ac7b",
+          "bytes": 12242
         },
         {
           "ext": "md",
@@ -1518,8 +1518,8 @@
         {
           "ext": "docx",
           "path": "procurement/lib-supplier-onboarding.docx",
-          "sha256": "a2cca31661baa5f1f40f49a8f4d2337bfd218fe9ee659a152d4b0da17a831e50",
-          "bytes": 18985
+          "sha256": "242f8210f005984fc2507377fbb0285d47a3194772ca38a7bdf5b16b2df5cae9",
+          "bytes": 18478
         }
       ]
     },
@@ -1535,8 +1535,8 @@
         {
           "ext": "html",
           "path": "finance/lib-month-end-sop.html",
-          "sha256": "e32597ce06e3180e3f306c0f656ada4f051b23a9fe51455f157585596e649318",
-          "bytes": 12036
+          "sha256": "32a7a2c95a1125a8901d1e38e8d53fd57a447d177a8cb089184005df5aee145b",
+          "bytes": 12026
         },
         {
           "ext": "md",
@@ -1553,8 +1553,8 @@
         {
           "ext": "docx",
           "path": "finance/lib-month-end-sop.docx",
-          "sha256": "79981d0f1a503170c33ab7b1e0ce7907eef55e032462ee10e07eefa0302b7f73",
-          "bytes": 18727
+          "sha256": "a4bad2b811868d148653387e75469b0062ac0db9b2c0e6438a9bda1d9b593529",
+          "bytes": 18219
         }
       ]
     },
@@ -1570,8 +1570,8 @@
         {
           "ext": "html",
           "path": "finance/lib-collections-sop.html",
-          "sha256": "d94a9b8b1e2627658d1765c0cbf6542d6f3a3b667127ff5bd1d6649f61c167f1",
-          "bytes": 12064
+          "sha256": "1b9b8fa00ee577609b1b38a5729b8547e651b0b6622901bc618b1c308c614d2d",
+          "bytes": 12054
         },
         {
           "ext": "md",
@@ -1588,8 +1588,8 @@
         {
           "ext": "docx",
           "path": "finance/lib-collections-sop.docx",
-          "sha256": "5f81081b5df39d7a1d8bc2e61c64c77776735964b506e50c8e9a4016ba19fc86",
-          "bytes": 18833
+          "sha256": "c750f07e7464438073c257ea61eed9137ac012d06580428215e8a55f3fdce8c6",
+          "bytes": 18330
         }
       ]
     },
@@ -1607,8 +1607,8 @@
         {
           "ext": "html",
           "path": "finance/lib-vat-registration-checklist.html",
-          "sha256": "9840a9af1e067af8e44c61b756e44ab6d2dd1b0722bddf956198d13b0e3fbd30",
-          "bytes": 12103
+          "sha256": "1be1b0162b63f566f50b8ab71ee5cc42864a85e2de086361f47755de59b715e7",
+          "bytes": 12093
         },
         {
           "ext": "md",
@@ -1625,8 +1625,8 @@
         {
           "ext": "docx",
           "path": "finance/lib-vat-registration-checklist.docx",
-          "sha256": "d47f0d6a754c302423a02fedaeeab386a9198519b9fdbeaf37595790426cb3f7",
-          "bytes": 18798
+          "sha256": "20cd055132dafae99999095ec32cb17d319768da502d81f0f8567659a8cd28c6",
+          "bytes": 18292
         }
       ]
     },
@@ -1642,8 +1642,8 @@
         {
           "ext": "html",
           "path": "finance/lib-budget-workbook.html",
-          "sha256": "abbc5b92c732325ccb9d35e694bdfcd4485312f47efbf144b6afbd3d5e822573",
-          "bytes": 11481
+          "sha256": "206fd4c827bb49c13235d94e4af51380c2774c513c0fadeada6b735945f38ed5",
+          "bytes": 11471
         },
         {
           "ext": "md",
@@ -1660,14 +1660,14 @@
         {
           "ext": "docx",
           "path": "finance/lib-budget-workbook.docx",
-          "sha256": "cdea14b0bca56ae634d26e8363f37d26dab1672fb192f2eb21239533e49c7b95",
-          "bytes": 18560
+          "sha256": "f38a60f60ad5f052be58d6aae9cd82ce33d164d8a76396ba30d9f27b8a2466fb",
+          "bytes": 18045
         },
         {
           "ext": "xlsx",
           "path": "finance/lib-budget-workbook.xlsx",
-          "sha256": "b20918971b4cdfc99300823d3a75b7e5afaea553df6ec6658cdb06d2d5ed3004",
-          "bytes": 9563
+          "sha256": "cdb3db8fcdc8b4bd59c37a60b395fc9b8041e78a5f3c6e1127a5a5bee0a323d3",
+          "bytes": 9562
         }
       ]
     },
@@ -1683,8 +1683,8 @@
         {
           "ext": "html",
           "path": "finance/lib-cashflow-13w.html",
-          "sha256": "aec37692bbcf64beae31519ac379977e8fda5555de8d36c352592ca72e00cd78",
-          "bytes": 11390
+          "sha256": "4cd51b7e81b5362c40e725f0806783ced9e4394f0bf17018a1be81516f4f9419",
+          "bytes": 11380
         },
         {
           "ext": "md",
@@ -1701,14 +1701,14 @@
         {
           "ext": "docx",
           "path": "finance/lib-cashflow-13w.docx",
-          "sha256": "f2a3ef05074169efc056b2a1233164dac9037161bf85a6b0e8e38af0ab95413b",
-          "bytes": 18486
+          "sha256": "363f0ccf3c5bde4adbc2adf4f49f28f7bb3b88ff115e3e7288783a05b08737e4",
+          "bytes": 17971
         },
         {
           "ext": "xlsx",
           "path": "finance/lib-cashflow-13w.xlsx",
-          "sha256": "52bd29a5f7bb5371761f64a0cc1d92cef431464a8c7b157961a04ccddc9dc579",
-          "bytes": 8249
+          "sha256": "ffb398be17fcfb8420603be47c20b863d1d8320a45bc5dd9566b7bf662e59504",
+          "bytes": 8240
         }
       ]
     },
@@ -1724,8 +1724,8 @@
         {
           "ext": "html",
           "path": "finance/lib-debtors-ageing.html",
-          "sha256": "4278f60e115b4e625ef7481570d772acfa89bb433f65fa79d3246c58adfbf57f",
-          "bytes": 11388
+          "sha256": "cd7c72b90eb54343d76d62796bd820a52d90b0c06d9d72cb1889a657cc577fca",
+          "bytes": 11378
         },
         {
           "ext": "md",
@@ -1742,14 +1742,14 @@
         {
           "ext": "docx",
           "path": "finance/lib-debtors-ageing.docx",
-          "sha256": "c7b32a32d03ab86e41dd17782d75727c4653232cce04ec9e2124c58987c93cbb",
-          "bytes": 18479
+          "sha256": "7a0561dfe5abdf42db059631430e0bc218bed6f1fa6acb54694ec9e5927acb69",
+          "bytes": 17962
         },
         {
           "ext": "xlsx",
           "path": "finance/lib-debtors-ageing.xlsx",
-          "sha256": "99f74fcdd206cf42d41bd9db6923a850c6aa1ec4e5def8d1e57e541407d684b2",
-          "bytes": 13279
+          "sha256": "8487515c9f46055d5fee355dccb85de102e9ede18b5f0c9b8c59738a54414916",
+          "bytes": 13272
         }
       ]
     },
@@ -1765,8 +1765,8 @@
         {
           "ext": "html",
           "path": "finance/lib-invoice-register.html",
-          "sha256": "eb6c7d33087c21ada61dab102f7073a8006eba1ac4042396f0a0be8e5ccec5ca",
-          "bytes": 11396
+          "sha256": "f3b04f3d9a4b615a559d004b4034dc8e251f2487b267ed17aaa87df9e9af1f2c",
+          "bytes": 11386
         },
         {
           "ext": "md",
@@ -1783,14 +1783,14 @@
         {
           "ext": "docx",
           "path": "finance/lib-invoice-register.docx",
-          "sha256": "9c1a0411569296d41e08daeda1e35f7a1dd5155fe7406b31739fd33cd8c68add",
-          "bytes": 18479
+          "sha256": "ed4b3e2a7c9564b248b35fe32239754aaf3cd5892cadb6c9ac5179a749b94632",
+          "bytes": 17964
         },
         {
           "ext": "xlsx",
           "path": "finance/lib-invoice-register.xlsx",
-          "sha256": "b5f5c6cbbb2e278640db663fea86f8f451f3b1634e9194cdaed7979141ab9d44",
-          "bytes": 9799
+          "sha256": "306e47d73d0ed5bb0e098c7adb5b6199b33646ff4a814c00da850cbc61b143a4",
+          "bytes": 9793
         }
       ]
     },
@@ -1806,8 +1806,8 @@
         {
           "ext": "html",
           "path": "finance/lib-expense-register.html",
-          "sha256": "333570a8bde6a110364b42730259fecf5dab49a0b2e201eabf22939e6cc70d95",
-          "bytes": 11396
+          "sha256": "8275c2219b80609357fbc3382e912bfa332fc584fd79b1359cc0723ba440df36",
+          "bytes": 11386
         },
         {
           "ext": "md",
@@ -1824,14 +1824,14 @@
         {
           "ext": "docx",
           "path": "finance/lib-expense-register.docx",
-          "sha256": "71df4548adf4549eaa092e96fa3c63bda50f6b1e23a65e0fdf1f0ad15c7b1136",
-          "bytes": 18483
+          "sha256": "89aed00c811a94c3c27840b383d4583c6d2c0e56030e8434fa3a5b88a8b5b647",
+          "bytes": 17966
         },
         {
           "ext": "xlsx",
           "path": "finance/lib-expense-register.xlsx",
-          "sha256": "73118a7d2b2288b3943c379a8995192a0d5a4ae0399c5ce38957e659784421fe",
-          "bytes": 9818
+          "sha256": "0e89e9d74b373e3bd721f62001625038d5b775763da16b4cd25d05ef5a2fbe83",
+          "bytes": 9810
         }
       ]
     },
@@ -1849,8 +1849,8 @@
         {
           "ext": "html",
           "path": "finance/lib-vat-workings.html",
-          "sha256": "23fbcaab42c36aa035bb84e8bf5e0d9037f2d57508b417155c3db033c05505f0",
-          "bytes": 11661
+          "sha256": "69b28748831874d877799d5aef42a3c9332c48a857e17c3d6138c023ba2e81f5",
+          "bytes": 11651
         },
         {
           "ext": "md",
@@ -1867,13 +1867,13 @@
         {
           "ext": "docx",
           "path": "finance/lib-vat-workings.docx",
-          "sha256": "5322216136030ab783f6cc7e5222313f1180f23b620bfd6c712d5ac9d20b3393",
-          "bytes": 18639
+          "sha256": "9addf2a113d19cf4201a3a0a2d0ad8dba0747c96a0b7502967169e6aa80fc25f",
+          "bytes": 18128
         },
         {
           "ext": "xlsx",
           "path": "finance/lib-vat-workings.xlsx",
-          "sha256": "1e79aa33071e640d3952b98829534f70441ba79265ff14da42e49c5ab4f1b578",
+          "sha256": "50120f0797ed9b517a80cdb6ae12f023aa5e3a0af7d0aae5814a3577b52ed8f3",
           "bytes": 7826
         }
       ]
@@ -1890,8 +1890,8 @@
         {
           "ext": "html",
           "path": "finance/lib-asset-register.html",
-          "sha256": "aa48847969b67145d2ccbc68444c999f948e55e4e791d690272bed7767d89193",
-          "bytes": 11388
+          "sha256": "a32eba735a9837ed8d4c854e57c7cdd0abac06138a5ef60e436bb234ea68ef4e",
+          "bytes": 11378
         },
         {
           "ext": "md",
@@ -1908,14 +1908,14 @@
         {
           "ext": "docx",
           "path": "finance/lib-asset-register.docx",
-          "sha256": "c83fe90e9ec76ace72a408706ff5d4eb5657784c8aea3e92eedf9b5a82e0c146",
-          "bytes": 18479
+          "sha256": "9c951dc29fcc347809694bbc7e6099b8c860026762e41fc5953fdadae4365f2f",
+          "bytes": 17961
         },
         {
           "ext": "xlsx",
           "path": "finance/lib-asset-register.xlsx",
-          "sha256": "96974ff97d4230fb591eb8e9a96c41ad452dbfdb09ad9f3d16c7c2a808195943",
-          "bytes": 8738
+          "sha256": "8697fd88fec2c846934f759eae4c7a2b8338ca4a57736f650ad96f81146fb1f8",
+          "bytes": 8730
         }
       ]
     },
@@ -1931,8 +1931,8 @@
         {
           "ext": "html",
           "path": "sales/lib-sales-playbook.html",
-          "sha256": "3782814578c0afca724ddf78002a671befdc7a98725c0a3d99d5cb24864462ca",
-          "bytes": 12664
+          "sha256": "b31e7d984eb755020ca0fbaeafed9fa59f6d0083b43122aa766e3c866d335cb7",
+          "bytes": 12654
         },
         {
           "ext": "md",
@@ -1949,8 +1949,8 @@
         {
           "ext": "docx",
           "path": "sales/lib-sales-playbook.docx",
-          "sha256": "91bf021637a97e2ec5c8c92a1a54fcc83d8d39c8e9eb0feaf0170b6c4de76fc7",
-          "bytes": 19197
+          "sha256": "9795dccee203983457fd6b5daa7b4f72cd8a5b8d49a2d4bfe9079a54ec146d44",
+          "bytes": 18686
         }
       ]
     },
@@ -1966,8 +1966,8 @@
         {
           "ext": "html",
           "path": "sales/lib-discovery-guide.html",
-          "sha256": "5dc19b44c46ac6d8873d8ee99fac995e23dfa96afe34e01ae823d253133af858",
-          "bytes": 11986
+          "sha256": "1a3d03fa4e1c241bd62f7fad507128cd372776c5200e1bac3b1b4a8bb779226d",
+          "bytes": 11976
         },
         {
           "ext": "md",
@@ -1984,8 +1984,8 @@
         {
           "ext": "docx",
           "path": "sales/lib-discovery-guide.docx",
-          "sha256": "18d5ee45c2b967eb8ff1c8602fe40829e67e7193a5a0f6740cf5857c01d50ec7",
-          "bytes": 18842
+          "sha256": "809e908ef26edbee48e038fd4e0c1f9637fcfee531758dc4a1dc68df30e90e00",
+          "bytes": 18338
         }
       ]
     },
@@ -2001,8 +2001,8 @@
         {
           "ext": "html",
           "path": "sales/lib-demo-script.html",
-          "sha256": "a41962fac75d46258d5e42f846cee1bae0db465328ef168ca0b024bd4550eeda",
-          "bytes": 11771
+          "sha256": "6864653aa8c2cccdd2b403e6d4b54be6c214c3f5ad44cf94dbd5c288191510e3",
+          "bytes": 11761
         },
         {
           "ext": "md",
@@ -2019,8 +2019,8 @@
         {
           "ext": "docx",
           "path": "sales/lib-demo-script.docx",
-          "sha256": "8974f1741396dca1d11a1100999126e3964cef1ac67a0574223804e38a2b0abe",
-          "bytes": 18685
+          "sha256": "955f50fc71228fae6a0eeedc41d3653576c50e2661539b9c811934dbc64f1f19",
+          "bytes": 18170
         }
       ]
     },
@@ -2036,8 +2036,8 @@
         {
           "ext": "html",
           "path": "sales/lib-lead-qualification.html",
-          "sha256": "70a58570c7df302c23ab955accd39d8beb24cae1f8b131b4b3411b4b1584643c",
-          "bytes": 11948
+          "sha256": "d433c416bf80bd081bfadf320d3fc6049affcb010c60000f06cd1f520bcf5992",
+          "bytes": 11938
         },
         {
           "ext": "md",
@@ -2054,8 +2054,8 @@
         {
           "ext": "docx",
           "path": "sales/lib-lead-qualification.docx",
-          "sha256": "373deae83497c8384c1134ec6ce81d70fa62666bf9de8bd18543ec7e1a0a1497",
-          "bytes": 18797
+          "sha256": "22a45a0b170f8baf36ff788b93ad23eecd18b9c3fbefdaccb2ac863c7a7f60d5",
+          "bytes": 18293
         }
       ]
     },
@@ -2071,8 +2071,8 @@
         {
           "ext": "html",
           "path": "sales/lib-proposal.html",
-          "sha256": "d089071d93fd41b552498831701348a508314b61d0b9dc937e8b8cdbf22f90a5",
-          "bytes": 11842
+          "sha256": "1abaa46ad0e0a88275f00de769623915cb577da8e715fed79f69128d2e763735",
+          "bytes": 11832
         },
         {
           "ext": "md",
@@ -2089,8 +2089,8 @@
         {
           "ext": "docx",
           "path": "sales/lib-proposal.docx",
-          "sha256": "657cfd59c3268d39a92a021c8d93ffe20c8577aa1e4266871668f170024f9114",
-          "bytes": 18711
+          "sha256": "01e4e41097e463eb82cb8afe8f497cb5f76568d952fed8d98c99824bdd164bb5",
+          "bytes": 18197
         }
       ]
     },
@@ -2106,8 +2106,8 @@
         {
           "ext": "html",
           "path": "success/lib-school-onboarding-questionnaire.html",
-          "sha256": "0d10d1d8c6f500f4db4c504c196a49f6c6c60e0f61c1e058dfa72e489de16504",
-          "bytes": 12122
+          "sha256": "c8a9ab5f07931676e24e01493d8ad89e6445f0e1e7bd61d71a360714c2e74356",
+          "bytes": 12112
         },
         {
           "ext": "md",
@@ -2124,8 +2124,8 @@
         {
           "ext": "docx",
           "path": "success/lib-school-onboarding-questionnaire.docx",
-          "sha256": "fc0007350814fe18db9424fd0c116c26be2d391e70fd2038ed1c68fce94d791c",
-          "bytes": 18906
+          "sha256": "2b01627539bbfa41a2237dd5911e3274b8789c36cbddec549b2828a2c7a3a85c",
+          "bytes": 18399
         }
       ]
     },
@@ -2141,8 +2141,8 @@
         {
           "ext": "html",
           "path": "marketing/lib-press-release.html",
-          "sha256": "2f382ccd45a43f0a607e56b187dd55f898c6d91810c7d2cb0804ded63bfabbf6",
-          "bytes": 12084
+          "sha256": "0f45b88151c4337fbc1eb5787a4ad033c5d337b28f7db7e5ca736b25fb882758",
+          "bytes": 12074
         },
         {
           "ext": "md",
@@ -2159,8 +2159,8 @@
         {
           "ext": "docx",
           "path": "marketing/lib-press-release.docx",
-          "sha256": "8c51d652f148c4ec73854b818cbd8b875ab56a4f4588ecd0e6d1de09b5ad972e",
-          "bytes": 18895
+          "sha256": "101005e1bfa4728b43e1d380b3d9fea1591507dc8e26d88c67bf6c7e9eff1e98",
+          "bytes": 18389
         }
       ]
     },
@@ -2178,8 +2178,8 @@
         {
           "ext": "html",
           "path": "marketing/lib-social-media-policy.html",
-          "sha256": "81164492b59226b19a2920636a055bc6ee921d2a6057d371a9967477e34cfd9f",
-          "bytes": 12108
+          "sha256": "c57ad6cfecb2f00a5f60b88dda6cc429f37a5ca94d48c0daa1e4d7f4d0efc03c",
+          "bytes": 12098
         },
         {
           "ext": "md",
@@ -2196,8 +2196,8 @@
         {
           "ext": "docx",
           "path": "marketing/lib-social-media-policy.docx",
-          "sha256": "64256ec2b4dc51b9a34954800e2de62075bc10e2bafc51880780a944d1dc5a5d",
-          "bytes": 18877
+          "sha256": "9ec199653d80550322c90f774f9b9cb35348f69915183238abc53d37808a7896",
+          "bytes": 18370
         }
       ]
     },
@@ -2215,8 +2215,8 @@
         {
           "ext": "html",
           "path": "marketing/lib-case-study.html",
-          "sha256": "979fe02cf93d2dc4ab55f85a15ea365da7a8eb209662cab4f17eeb78c441a79c",
-          "bytes": 12077
+          "sha256": "45044f8a9159b533d55e7881641a6b4a99ce1d160f52174caf13ee97b2e469db",
+          "bytes": 12067
         },
         {
           "ext": "md",
@@ -2233,8 +2233,8 @@
         {
           "ext": "docx",
           "path": "marketing/lib-case-study.docx",
-          "sha256": "9e7f8cdc60fcf7c9345230724ec3daf52ca73c7f6d4c35d6d302d205306c6f18",
-          "bytes": 18896
+          "sha256": "ec8d1d64eb8c864507ccc33efc1e6615c2f36c4a20b66c2a1aaf15be588da86d",
+          "bytes": 18388
         }
       ]
     },
@@ -2250,8 +2250,8 @@
         {
           "ext": "html",
           "path": "marketing/lib-event-checklist.html",
-          "sha256": "ed23b3194a19a331baa2df8deb1e056899d6d25b0c5dfa4c5a84caef7babc813",
-          "bytes": 11677
+          "sha256": "a6f717501def036277ebe1dd30487c28c3bc730f937c4a5aaded5891478490df",
+          "bytes": 11667
         },
         {
           "ext": "md",
@@ -2268,8 +2268,8 @@
         {
           "ext": "docx",
           "path": "marketing/lib-event-checklist.docx",
-          "sha256": "1e89af204624bfdca5892f5df26c0eeb48d0c3d48742cd53f6b2ebd212171671",
-          "bytes": 18604
+          "sha256": "8df5e18c1fafca2278a502051b1a497a39a5bea1ff7ab4c037168b4fd1a4f2af",
+          "bytes": 18092
         }
       ]
     },
@@ -2287,8 +2287,8 @@
         {
           "ext": "html",
           "path": "sales/lib-referral-terms.html",
-          "sha256": "577f33fb75d10436421ef0b777516b66b560dd27a043cc1b098c2bcec10f3d71",
-          "bytes": 12013
+          "sha256": "66fd2cebfc838b4d54149e11abb7ac1cdbe315dc67a22e59bee99730c092b936",
+          "bytes": 12003
         },
         {
           "ext": "md",
@@ -2305,8 +2305,8 @@
         {
           "ext": "docx",
           "path": "sales/lib-referral-terms.docx",
-          "sha256": "a5d670dab517d719e64d1200271cd5a3133339a002675e61cb440d1617dfd2a1",
-          "bytes": 18814
+          "sha256": "4f7d231c77a70d69ee352caf68fcecb24be84921703f70571b9d4d4a49785f96",
+          "bytes": 18303
         }
       ]
     },
@@ -2324,8 +2324,8 @@
         {
           "ext": "html",
           "path": "legal/lib-consent-case-study.html",
-          "sha256": "3acc5361b7923c933cb8fe77f8bd0cdae9fcb30607369fdf086be7c47be39a93",
-          "bytes": 12043
+          "sha256": "776eef15ad9fc2698e9cf6826ec21c176ded2c775ba73a111a6b2567813d1987",
+          "bytes": 12033
         },
         {
           "ext": "md",
@@ -2342,8 +2342,8 @@
         {
           "ext": "docx",
           "path": "legal/lib-consent-case-study.docx",
-          "sha256": "6858edc6bc3c6d4e5db78f4335055c323f3ef545cb00e2068aef5a34f2adec90",
-          "bytes": 18886
+          "sha256": "babf810c8550c350f0a526a90f734590701bd9f022f3ac4d7687142455ff27fb",
+          "bytes": 18380
         }
       ]
     },
@@ -2359,8 +2359,8 @@
         {
           "ext": "html",
           "path": "sales/lib-pipeline-tracker.html",
-          "sha256": "53a3c2246678796163cba36ca37c1605437dd8761b53c1421dbfb9cd570d4016",
-          "bytes": 11408
+          "sha256": "73fbb725a663b69f0995072b6592bd00fe1cf4a86d89bff98b6a5753a736217a",
+          "bytes": 11398
         },
         {
           "ext": "md",
@@ -2377,14 +2377,14 @@
         {
           "ext": "docx",
           "path": "sales/lib-pipeline-tracker.docx",
-          "sha256": "3955f246e9427b22796cb67154b8ace2ec5bce8309e7f418ea1b23b66005c66c",
-          "bytes": 18489
+          "sha256": "0d403c536741703905aabcef6c160c08d7ab5f2b69b087b401493305de2f72a6",
+          "bytes": 17973
         },
         {
           "ext": "xlsx",
           "path": "sales/lib-pipeline-tracker.xlsx",
-          "sha256": "9432cc3e691b67a13c6736bf885307f66fdd26ca0884e853a0673813c081271b",
-          "bytes": 9382
+          "sha256": "459b8c1b8d69abbcdb2ff49f879573159431b0310ce59bace2e7d34b15f18371",
+          "bytes": 9376
         }
       ]
     },
@@ -2400,8 +2400,8 @@
         {
           "ext": "html",
           "path": "marketing/lib-content-calendar.html",
-          "sha256": "c73159d373b0faf9c25e31100520f3f8796f5349e784e695d75e9318872b1c22",
-          "bytes": 11396
+          "sha256": "58f4df6d1822d1557c40661e42b6f42603a5d4100bb9dd16d937d7470a9ca4e1",
+          "bytes": 11386
         },
         {
           "ext": "md",
@@ -2418,14 +2418,14 @@
         {
           "ext": "docx",
           "path": "marketing/lib-content-calendar.docx",
-          "sha256": "009b2938f279a06bb240fd314a00b3ab5877a9324198335b419700b69fb6daa8",
-          "bytes": 18487
+          "sha256": "3b5c1e181be855cde7c205699b4522eb7501bb084a0cbec99ac1b667daa55c6d",
+          "bytes": 17965
         },
         {
           "ext": "xlsx",
           "path": "marketing/lib-content-calendar.xlsx",
-          "sha256": "3c6ded3814944c33e56190b0122fbad74d5676d2a47a78b50fb4ff1eebce5db4",
-          "bytes": 8383
+          "sha256": "3271a81b3cf744b76c59050db0d0497057aba48616ca8b13adbb961158140c37",
+          "bytes": 8375
         }
       ]
     },
@@ -2441,8 +2441,8 @@
         {
           "ext": "html",
           "path": "marketing/lib-campaign-tracker.html",
-          "sha256": "659ae241fa362e9af1147ed9456e5347116468af1be7c6432bf09b8dfabb8106",
-          "bytes": 11396
+          "sha256": "02428bb81864229e8bc4cde3c05483315fd144e27911f5a01360895f00f5402b",
+          "bytes": 11386
         },
         {
           "ext": "md",
@@ -2459,14 +2459,14 @@
         {
           "ext": "docx",
           "path": "marketing/lib-campaign-tracker.docx",
-          "sha256": "7e657d0e0c04c45da0f31cc6a976942a8c8056cdc8c8dc311fc888b098bfb540",
-          "bytes": 18484
+          "sha256": "e19779cff74fc2124b7ad99b3909ea02dd1d91ce6c90f68b752310a04088dacd",
+          "bytes": 17965
         },
         {
           "ext": "xlsx",
           "path": "marketing/lib-campaign-tracker.xlsx",
-          "sha256": "b3019d4815007a79abe3d74d23a5b4053c50af15365737a872b87968dcffc97a",
-          "bytes": 10504
+          "sha256": "a4b33c185009b9123f1a14f53e5d087ead91ac841bf79f925ce9e339e5e74a6a",
+          "bytes": 10498
         }
       ]
     },
@@ -2482,8 +2482,8 @@
         {
           "ext": "html",
           "path": "success/lib-onboarding-plan.html",
-          "sha256": "c3d6d7fd8b021cd946b1e14a2e3dd8a7141124443391faea5b2c408bf438d7a5",
-          "bytes": 12368
+          "sha256": "882b506b2e4bb8535a6467cd3eb497852d704095318bb4e7da7bcb0fbaf82ebc",
+          "bytes": 12358
         },
         {
           "ext": "md",
@@ -2500,8 +2500,8 @@
         {
           "ext": "docx",
           "path": "success/lib-onboarding-plan.docx",
-          "sha256": "a12f6c6fcb66a2b859403b4e1bf09f999b6bf8d870d9c6ece567f9652e03ad84",
-          "bytes": 18848
+          "sha256": "ec269e8a21794f58bf1e1aaf8f89e7ac5ccc208938b6a31778df96cbf407fe02",
+          "bytes": 18347
         }
       ]
     },
@@ -2519,8 +2519,8 @@
         {
           "ext": "html",
           "path": "success/lib-data-import-request.html",
-          "sha256": "d36c137847004e52a144960b66eed125fa51979f38659b5053965c704eb642db",
-          "bytes": 12144
+          "sha256": "8f91a2fadadea3c6999548384740c91af8253a22aeb2d27389987077b60f8ec0",
+          "bytes": 12134
         },
         {
           "ext": "md",
@@ -2537,8 +2537,8 @@
         {
           "ext": "docx",
           "path": "success/lib-data-import-request.docx",
-          "sha256": "997730883269af3676bf13e05c0035e10d221c26c6f3ab496f92b53bac81119b",
-          "bytes": 18952
+          "sha256": "540f85cbcc5a6a3a4aaff873152518758c211169e706039eb5d8963befa4349f",
+          "bytes": 18447
         }
       ]
     },
@@ -2554,8 +2554,8 @@
         {
           "ext": "html",
           "path": "success/lib-training-register.html",
-          "sha256": "82b603c30727bd9b56b59e3c00bf272f5c9739bcfbfc660a48fdfc40cb06a1f5",
-          "bytes": 11976
+          "sha256": "51bced9bc897e064314f4a3ca44cfbf69140e8e904f905d9e106a8a69692eeed",
+          "bytes": 11966
         },
         {
           "ext": "md",
@@ -2572,14 +2572,14 @@
         {
           "ext": "docx",
           "path": "success/lib-training-register.docx",
-          "sha256": "38dc7ce48e182cc1e57305f55e834aa9c07609e2ca8348cc23e6a2b886f13f5b",
-          "bytes": 18756
+          "sha256": "373aeac26a548d48460cff66e09ff89a21cc3fe47562694d0f24e8c375547cb0",
+          "bytes": 18255
         },
         {
           "ext": "xlsx",
           "path": "success/lib-training-register.xlsx",
-          "sha256": "46093c40b39c98dd1b0f9d256033590c32ced530c2477772f12891f9ecc71f49",
-          "bytes": 8260
+          "sha256": "354d39c0c5d84b2c130c50689ee2f9c7f77d8349e44571e8a3a4a9525d37ad38",
+          "bytes": 8253
         }
       ]
     },
@@ -2595,8 +2595,8 @@
         {
           "ext": "html",
           "path": "success/lib-go-live-checklist.html",
-          "sha256": "d9905a140de2e5961e0d08c03da16373b3649110fbdd68524b2bf9a2b8c4db57",
-          "bytes": 11792
+          "sha256": "66b4410b1e90eeb43b4516f4008b1dada5f5f35503a3bcec69351cb84ad1e503",
+          "bytes": 11782
         },
         {
           "ext": "md",
@@ -2613,8 +2613,8 @@
         {
           "ext": "docx",
           "path": "success/lib-go-live-checklist.docx",
-          "sha256": "1a26b603879f488f4ed3733c2689a46aaad368d20db231e904ecb53078c29ff4",
-          "bytes": 18649
+          "sha256": "e17fed980bce8f85a7d9f2ed6efa838d61ca04077a9c24a48908836193bf7527",
+          "bytes": 18142
         }
       ]
     },
@@ -2630,8 +2630,8 @@
         {
           "ext": "html",
           "path": "support/lib-ticket-triage-sop.html",
-          "sha256": "a491e370503ada79fb3ec42acbc046be54000af14a89b5ece50b241ea37dbcf7",
-          "bytes": 11927
+          "sha256": "162d73aabc77938dfc40947537ed95908124a674cf9d625146a5eabd7ecc5ff5",
+          "bytes": 11917
         },
         {
           "ext": "md",
@@ -2648,8 +2648,8 @@
         {
           "ext": "docx",
           "path": "support/lib-ticket-triage-sop.docx",
-          "sha256": "8890ff152535b1964c62998599ca45eb69ad285c36ad9c3ad2d8b8d75d6cc9ee",
-          "bytes": 18746
+          "sha256": "b3d5db793c1ffc441944bc193f3c9b0cceeb135bbb225f1174a79fdc4db6d629",
+          "bytes": 18233
         }
       ]
     },
@@ -2665,8 +2665,8 @@
         {
           "ext": "html",
           "path": "support/lib-escalation-matrix.html",
-          "sha256": "361ab1605524acbac52f3b8901c69f9d1f5b7e3ebca7d611a3c3bce22dae71e5",
-          "bytes": 12029
+          "sha256": "e8663e8be2f69091d22cca2a4e681c339824fe919b70e364a187a2255205b0a7",
+          "bytes": 12019
         },
         {
           "ext": "md",
@@ -2683,8 +2683,8 @@
         {
           "ext": "docx",
           "path": "support/lib-escalation-matrix.docx",
-          "sha256": "8f4b5b6460fae8785ddbf6e91cb3a89d62691e97d3cfc9cebece0989c423b406",
-          "bytes": 18789
+          "sha256": "40a3471080af97f998e5110c1821e52b169dfaaf6a695ad95e2618f65cbdc24b",
+          "bytes": 18283
         }
       ]
     },
@@ -2700,8 +2700,8 @@
         {
           "ext": "html",
           "path": "support/lib-kb-article.html",
-          "sha256": "f617401263abdc064d777975397eb87ed70d32aff759472520e76c0174afd762",
-          "bytes": 11815
+          "sha256": "c923875e8403a3d50915f0ee97c119d8bbb03e56c42013cb1ab9f86caf250c6f",
+          "bytes": 11805
         },
         {
           "ext": "md",
@@ -2718,8 +2718,8 @@
         {
           "ext": "docx",
           "path": "support/lib-kb-article.docx",
-          "sha256": "80f7d32e72b81fb7ab3437208d2419cf362053da2892ffcda9e994a05572dcaa",
-          "bytes": 18756
+          "sha256": "ecae17426d883a1f68edce3013dea95adbd0e07455eae16b28acf1bb3edfeda0",
+          "bytes": 18245
         }
       ]
     },
@@ -2735,8 +2735,8 @@
         {
           "ext": "html",
           "path": "support/lib-sla-report.html",
-          "sha256": "e6d5b9d278dc1c237a3015d88cc98e7155627a7692a20c9f2f5514ec4cb897b2",
-          "bytes": 11754
+          "sha256": "ccae73709b518f18c5ac2b2fe337c6ed36b6f03e251cc8624d73610bf9daed24",
+          "bytes": 11744
         },
         {
           "ext": "md",
@@ -2753,14 +2753,14 @@
         {
           "ext": "docx",
           "path": "support/lib-sla-report.docx",
-          "sha256": "944a1ffd68fb0a5a462e53a95ce560cea28ffcfbeea6363cb4719393666c800d",
-          "bytes": 18722
+          "sha256": "f585cca16106881d95efdb5a78aa9e800c41691e2d89e6d058a6caafee80229f",
+          "bytes": 18213
         },
         {
           "ext": "xlsx",
           "path": "support/lib-sla-report.xlsx",
-          "sha256": "4abf1ccd198b8a1ced9d5ca46b7dcd2bf3515cb1b5c1e9efea03d2ebd63744aa",
-          "bytes": 8840
+          "sha256": "296915e871c30f2b0466c762a6e686c46b75ca19d7e49b1ee90cf7f708c776ce",
+          "bytes": 8832
         }
       ]
     },
@@ -2776,8 +2776,8 @@
         {
           "ext": "html",
           "path": "success/lib-nps-survey.html",
-          "sha256": "3dd28146c5cbfffda58cc4d415175c64aebd80362e22298903128bd137dd7711",
-          "bytes": 11617
+          "sha256": "e0d18bddcfbc59f68a104987650b3c0c3dc56adfa396d4e3d8b219a951feb4df",
+          "bytes": 11607
         },
         {
           "ext": "md",
@@ -2794,8 +2794,8 @@
         {
           "ext": "docx",
           "path": "success/lib-nps-survey.docx",
-          "sha256": "dcdfba4454c917485c95e1610a80660139f2c3e6c9636e5980b61d03a5ba83d5",
-          "bytes": 18600
+          "sha256": "818eea6ba56700d9e1a2e68f49271298fc38fd29ef7a781053a7dcdedf7f0422",
+          "bytes": 18082
         }
       ]
     },
@@ -2811,8 +2811,8 @@
         {
           "ext": "html",
           "path": "success/lib-health-scorecard.html",
-          "sha256": "2ab3fd47b62c3ed9b024c6599d0c1fc9d57273a464df61786b35dfb0e671e31e",
-          "bytes": 11414
+          "sha256": "69e6d9e556d6f8025df1e3e78833310cf39c273bef99dc0ee903d26e63b984e6",
+          "bytes": 11404
         },
         {
           "ext": "md",
@@ -2829,14 +2829,14 @@
         {
           "ext": "docx",
           "path": "success/lib-health-scorecard.docx",
-          "sha256": "032518878d8e99bde1014a830fef9cc506beb1f92f28d56fe301e0e690830e04",
-          "bytes": 18496
+          "sha256": "891803b028ba1f55e8bc31bc10e1066cc979d6b2b524395da4184e75600cb8f3",
+          "bytes": 17978
         },
         {
           "ext": "xlsx",
           "path": "success/lib-health-scorecard.xlsx",
-          "sha256": "a59b1f8e1427568c4237c131acb23eb9e64a7505648b9c636196bcf62667f8d4",
-          "bytes": 9350
+          "sha256": "916af094938f1c5e3d17a3639c97e3e79f0e72c79d55936ee4acfded12bca5ed",
+          "bytes": 9343
         }
       ]
     },
@@ -2852,8 +2852,8 @@
         {
           "ext": "html",
           "path": "success/lib-renewal-playbook.html",
-          "sha256": "229f5fe6029dea70f1de5198e64d08b3b04d8ce6e52d5c12f05981a376d96099",
-          "bytes": 12021
+          "sha256": "27e2274225a6b56c496f03a6547c5b75ef4e946d971a4235ddb857330bdd4d06",
+          "bytes": 12011
         },
         {
           "ext": "md",
@@ -2870,8 +2870,8 @@
         {
           "ext": "docx",
           "path": "success/lib-renewal-playbook.docx",
-          "sha256": "186120b80b8669d1d9997d52e916c346eddfe27a58546d217ae13f6f984c3f84",
-          "bytes": 18852
+          "sha256": "52f4745c9c4b0f4e257ac3769b44cd5e63ef90262bce453124691c89a111605e",
+          "bytes": 18342
         }
       ]
     },
@@ -2887,8 +2887,8 @@
         {
           "ext": "html",
           "path": "success/lib-exit-interview.html",
-          "sha256": "b24c972b49ef6f7c4cfb6c3bfc6917f0b7eab81d7acdf412c65bb8e560a14ace",
-          "bytes": 11777
+          "sha256": "e12a484ada3b8eba4eee8953c99c1e4ed721ce9caf4ce3deeec5ef1fed8c65cc",
+          "bytes": 11767
         },
         {
           "ext": "md",
@@ -2905,8 +2905,8 @@
         {
           "ext": "docx",
           "path": "success/lib-exit-interview.docx",
-          "sha256": "4173a3449242682a7875d68c9b8c6e9878fb032bb98a5ac863c5a273494bf3e5",
-          "bytes": 18753
+          "sha256": "71d4f82f4feab7dc25166a07591d2c2eb30930088bb4ceed8328e4909ecd1dd9",
+          "bytes": 18244
         }
       ]
     },
@@ -2924,8 +2924,8 @@
         {
           "ext": "html",
           "path": "success/lib-offboarding-sop.html",
-          "sha256": "c455a79d78c0e7f1cc6529b25f113ac10f910ddd1c6b4630596ea1b7dcc174c3",
-          "bytes": 12156
+          "sha256": "837ba43ed5d359f01b8c161b1c2fc709194881a4d642329a6ec41ba66afda8ae",
+          "bytes": 12146
         },
         {
           "ext": "md",
@@ -2942,8 +2942,8 @@
         {
           "ext": "docx",
           "path": "success/lib-offboarding-sop.docx",
-          "sha256": "6cf5f9fe09743da7eafa27412f16330dbc1c02aafd061968ed4f1ff0408fcc94",
-          "bytes": 18877
+          "sha256": "8e96e927618011e0d58839a2eec65b6610918be2c6d383eaaf29d3dda084bbc4",
+          "bytes": 18371
         }
       ]
     },
@@ -2959,8 +2959,8 @@
         {
           "ext": "html",
           "path": "support/lib-ticket-log.html",
-          "sha256": "15ea8259c75ece94581995cc1d7a1d4f1e9c6d650cac5208d399365296528c46",
-          "bytes": 11388
+          "sha256": "57a38d480f9e836429d3ced48117a71501230a804b5635dd26b9282eb1fcbd76",
+          "bytes": 11378
         },
         {
           "ext": "md",
@@ -2977,14 +2977,14 @@
         {
           "ext": "docx",
           "path": "support/lib-ticket-log.docx",
-          "sha256": "061e586f0b79e68d826fb9d070e9882a14469d77354c3cfcbc94fd83d2d7b4ae",
-          "bytes": 18487
+          "sha256": "de3434f94627cfe6136cf833bb4b6fa7a77b4a207a1c903e62c9b79304face74",
+          "bytes": 17972
         },
         {
           "ext": "xlsx",
           "path": "support/lib-ticket-log.xlsx",
-          "sha256": "0fcb3f8d62d6b4a562fe335fc09670e9a2aac098561bab443ca79b1d53f63b68",
-          "bytes": 8644
+          "sha256": "05ed24038f146c895f184355a2714041d7fa94b99736ecffbc7c72625f3a1016",
+          "bytes": 8637
         }
       ]
     },
@@ -3000,8 +3000,8 @@
         {
           "ext": "html",
           "path": "security/lib-security-questionnaire-response.html",
-          "sha256": "9a8a34c570f594c89a70ed984707a3598f0f83baa5a69df263f97a828227d0e8",
-          "bytes": 12509
+          "sha256": "c85b8472391fdc0da0e4feab7702b53873029fadb9baa403ec0608728e680678",
+          "bytes": 12499
         },
         {
           "ext": "md",
@@ -3018,8 +3018,8 @@
         {
           "ext": "docx",
           "path": "security/lib-security-questionnaire-response.docx",
-          "sha256": "23db285a4ad79b7f82fa65f3b8339dc9fc577b8867112af7b9af67d2180796cd",
-          "bytes": 19074
+          "sha256": "8f405a38cc5baa7064f50846839722ced0d192c461eb92cc8eb2ebc9e0f51d0c",
+          "bytes": 18574
         }
       ]
     },
@@ -3038,8 +3038,8 @@
         {
           "ext": "html",
           "path": "people/lib-employment-contract.html",
-          "sha256": "614dc2a76ba0f6354f5295b36d6158550218f91740196838d2298f0c92f49cf2",
-          "bytes": 12903
+          "sha256": "0b045ead5095a31e695a510b127af7d8f3d7a2af17c655e3a3819c393544cfdc",
+          "bytes": 12893
         },
         {
           "ext": "md",
@@ -3056,8 +3056,8 @@
         {
           "ext": "docx",
           "path": "people/lib-employment-contract.docx",
-          "sha256": "1d11dd4f8c907f5078eb271686e8ff8480174d284feba6b836dc4303d1f7f38e",
-          "bytes": 19241
+          "sha256": "261a5c149236ccccbff10655eaa23be1cae906e23ae230b33631b2e0b635c171",
+          "bytes": 18743
         }
       ]
     },
@@ -3075,8 +3075,8 @@
         {
           "ext": "html",
           "path": "people/lib-offer-letter.html",
-          "sha256": "c30b4553a3a62f0dfab239cf7f0864270f1aef5a8e47ca3bf2d15f51d638579b",
-          "bytes": 12109
+          "sha256": "3278387896a4320bc0d6ccce9e97a583ac52c1b66813446c8782f0b2842d972f",
+          "bytes": 12099
         },
         {
           "ext": "md",
@@ -3093,8 +3093,8 @@
         {
           "ext": "docx",
           "path": "people/lib-offer-letter.docx",
-          "sha256": "df4b46e3ba31fff988b05dfb1c2ffbb37672aa159b3d0e17f1a9871bcc102b9e",
-          "bytes": 18948
+          "sha256": "0cd7afe5d16aa8bfd30bde0dc9d64995ed58ef2754ab5d08ac145218660c5f2b",
+          "bytes": 18441
         }
       ]
     },
@@ -3113,8 +3113,8 @@
         {
           "ext": "html",
           "path": "people/lib-contractor-agreement.html",
-          "sha256": "3b5db3dcc647503560683f4fc3435d9755ccc7b32d8219860b9058e50cfd6ceb",
-          "bytes": 12403
+          "sha256": "0c35ecfd3741b3b0372c1d827757a6187c4c34b9c10af7cd115c5a300eee0e6d",
+          "bytes": 12393
         },
         {
           "ext": "md",
@@ -3131,8 +3131,8 @@
         {
           "ext": "docx",
           "path": "people/lib-contractor-agreement.docx",
-          "sha256": "11943e23df5c4de40ec8f0b5a694ae0a0c70a3e634b3e39488770adc02f4f9b0",
-          "bytes": 19009
+          "sha256": "1ff8b27cd9c40e3c080e89e2ac3f3c69c6e6326f33ead5c4a57606fe872988cf",
+          "bytes": 18504
         }
       ]
     },
@@ -3150,8 +3150,8 @@
         {
           "ext": "html",
           "path": "people/lib-ip-assignment.html",
-          "sha256": "c74047d591992963d3f9ff2f05957835cd1f11c7785df6cb185f20980f7734ce",
-          "bytes": 12159
+          "sha256": "d2f4abe61b7942cf2e05724fe15c3461bb7315f68db3334ac9801152887d988a",
+          "bytes": 12149
         },
         {
           "ext": "md",
@@ -3168,8 +3168,8 @@
         {
           "ext": "docx",
           "path": "people/lib-ip-assignment.docx",
-          "sha256": "3dffdff2d8eb14b60a914d9a88026b9b52e1ecd938dde7d1311776fa39a8b8d0",
-          "bytes": 18975
+          "sha256": "def83bbf1084b58d2fa86961bb4d8f42ba7bfd615ba7189c8e13315393c1ce99",
+          "bytes": 18475
         }
       ]
     },
@@ -3185,8 +3185,8 @@
         {
           "ext": "html",
           "path": "people/lib-staff-onboarding-checklist.html",
-          "sha256": "7affa04081b768800cbcdb8b18c07d4ab24c8e7e629181184dd01e27a7b4d299",
-          "bytes": 11746
+          "sha256": "f0ac1e8d2c63df45e653524fe89ef2f240d44976aca61eb4a9c46e71656d72c6",
+          "bytes": 11736
         },
         {
           "ext": "md",
@@ -3203,8 +3203,8 @@
         {
           "ext": "docx",
           "path": "people/lib-staff-onboarding-checklist.docx",
-          "sha256": "c128304703e9fe73e130c6110a4aabe13afa86c7dbbb7b8320acbc6167200a81",
-          "bytes": 18625
+          "sha256": "937c2c8dce663ac08b781af1986c2519602dc6d9b912787beafb647f0944f346",
+          "bytes": 18119
         }
       ]
     },
@@ -3220,8 +3220,8 @@
         {
           "ext": "html",
           "path": "people/lib-staff-offboarding-checklist.html",
-          "sha256": "a277c1f110571f0855804cce9f912ea6c60f52bf398fd46012507b40583afb9c",
-          "bytes": 11651
+          "sha256": "d468f75a05b6d745fa961bbe1004ad14ad049a61d0665abd6dd92bfa310439b1",
+          "bytes": 11641
         },
         {
           "ext": "md",
@@ -3238,8 +3238,8 @@
         {
           "ext": "docx",
           "path": "people/lib-staff-offboarding-checklist.docx",
-          "sha256": "0015435d15b65310941cad7a9d2865cfe81969fdf492310e7d93c51186f51ecd",
-          "bytes": 18588
+          "sha256": "27ccc9d408d4668586d1aeffde5a83e1d0527c899f7ee2b00123c8274bdf91c1",
+          "bytes": 18078
         }
       ]
     },
@@ -3257,8 +3257,8 @@
         {
           "ext": "html",
           "path": "people/lib-leave-application.html",
-          "sha256": "2de59eb52c59a9221f53e9948da8b6850aa0e3a7981839ea5e833c4e64904011",
-          "bytes": 11903
+          "sha256": "996f65a92519938f5b12db3e1dab23d1a012d762473c70edcbb04939fa358807",
+          "bytes": 11893
         },
         {
           "ext": "md",
@@ -3275,8 +3275,8 @@
         {
           "ext": "docx",
           "path": "people/lib-leave-application.docx",
-          "sha256": "3b2de2dc1aad0b44cebbab75d794489b4e201ee0f4f5ad8110051367af75e24e",
-          "bytes": 18804
+          "sha256": "a2a7dcde06a475e0d3178d2b2354b9c71f126a293ac1ab0e5b328439fbf3d549",
+          "bytes": 18300
         }
       ]
     },
@@ -3292,8 +3292,8 @@
         {
           "ext": "html",
           "path": "people/lib-leave-register.html",
-          "sha256": "e476b3662501abadcc84f3e26debeeb920f71ce33e40bb3d972ce004367f97f0",
-          "bytes": 11388
+          "sha256": "2e8263cff44ab22de2e682bc4d427dfaf65a6368133bfd7f4359b1645c36de11",
+          "bytes": 11378
         },
         {
           "ext": "md",
@@ -3310,14 +3310,14 @@
         {
           "ext": "docx",
           "path": "people/lib-leave-register.docx",
-          "sha256": "3e85e19df8eed73e9175de26d7348a70a750261dc5cb43f80d0e5f00511d70a1",
-          "bytes": 18480
+          "sha256": "224a33a085c584d0a21f4d30de9bdf6c8a9baa4e611606a81d229c701e2898cb",
+          "bytes": 17963
         },
         {
           "ext": "xlsx",
           "path": "people/lib-leave-register.xlsx",
-          "sha256": "9b0d08d2d5b7d6ed4ce0499ccc155ec9a0b5d3456d5cecf7f2d25fee3022438d",
-          "bytes": 9078
+          "sha256": "0cf8f519356036ca7de7fbaa597489fa026a6cd295fb57669c47316109bb8719",
+          "bytes": 9070
         }
       ]
     },
@@ -3333,8 +3333,8 @@
         {
           "ext": "html",
           "path": "people/lib-performance-review.html",
-          "sha256": "bad078da75e8f6a5e10f0db1f1b7089b7045dea7e44985d07880838270186f21",
-          "bytes": 11973
+          "sha256": "e7e7553b396278814f154350b8269a9384fbd5c1b1c7d9a3549317ca5ba74d29",
+          "bytes": 11963
         },
         {
           "ext": "md",
@@ -3351,8 +3351,8 @@
         {
           "ext": "docx",
           "path": "people/lib-performance-review.docx",
-          "sha256": "08674f1eb49be2e4e365d0a607a349dd432768e7ff65a79f4cafe83a7b505bda",
-          "bytes": 18744
+          "sha256": "2bec409425ff6dde1cc907bc6b757827ddbcd9211978358fe712d4cf733f140c",
+          "bytes": 18235
         }
       ]
     },
@@ -3371,8 +3371,8 @@
         {
           "ext": "html",
           "path": "people/lib-disciplinary-procedure.html",
-          "sha256": "9ffc03cf1975e17bce088700960691485a62df4423c7e85c9b7b38d889105909",
-          "bytes": 12508
+          "sha256": "acf8fbc045224088094e49cd53ad1162e5e89973e5fd1798fe503e27ec09e092",
+          "bytes": 12498
         },
         {
           "ext": "md",
@@ -3389,8 +3389,8 @@
         {
           "ext": "docx",
           "path": "people/lib-disciplinary-procedure.docx",
-          "sha256": "9d8bae358abe613d030502eaafb55d4fcce8194fc2a240e1005e250fe7cbc8e9",
-          "bytes": 19098
+          "sha256": "7bd2d4e388b6beaa4e09f5a73555db5f467b377154c2fb9807bfb7d78cc893bf",
+          "bytes": 18596
         }
       ]
     },
@@ -3406,8 +3406,8 @@
         {
           "ext": "html",
           "path": "people/lib-code-of-conduct.html",
-          "sha256": "d4710df548e0710454db01dfccb1fa4b8e3985c25be5c97ff2123d12d92ae880",
-          "bytes": 11704
+          "sha256": "4865dbc14d8e7cc5954c206878b2137d3851c45c2df00622a5957f91eff0c89c",
+          "bytes": 11694
         },
         {
           "ext": "md",
@@ -3424,8 +3424,8 @@
         {
           "ext": "docx",
           "path": "people/lib-code-of-conduct.docx",
-          "sha256": "5b9048c4920e31a0f4d5ca09c36e311a297163a5dfc5bd2a30ff401655dd531a",
-          "bytes": 18663
+          "sha256": "fecb43832156befaf7efe5b5fa7b34449c98695229d4b8c54751e9a7d70e8d2d",
+          "bytes": 18149
         }
       ]
     },
@@ -3443,8 +3443,8 @@
         {
           "ext": "html",
           "path": "security/lib-infosec-policy.html",
-          "sha256": "1568c52bab1ec31bd07d16a24d817cae55af9468a7c0a4e23e2e082da19bead7",
-          "bytes": 12405
+          "sha256": "b6a6a44e3760083bb61c0242c4ec243844641638c1c178c511420bed4b65a790",
+          "bytes": 12395
         },
         {
           "ext": "md",
@@ -3461,8 +3461,8 @@
         {
           "ext": "docx",
           "path": "security/lib-infosec-policy.docx",
-          "sha256": "e20b02f99a6aa6c58d4c5870cfecb768d0874bad27463b723d9f507638aa4fd5",
-          "bytes": 19123
+          "sha256": "5037b88e1d4fddf9b96527ff6f85e4c10c9d3f2a57b2392530dc0482fbc98298",
+          "bytes": 18621
         }
       ]
     },
@@ -3478,8 +3478,8 @@
         {
           "ext": "html",
           "path": "security/lib-access-control-policy.html",
-          "sha256": "2636b354d6ddb3e1bce4f6dd550f0936947373c4c3b48e8fef6ab17a5c2952ed",
-          "bytes": 11879
+          "sha256": "1abcdb995517da23a6d70da4657f55e51cf87a0895e2dc1cd48fc83ffe299474",
+          "bytes": 11869
         },
         {
           "ext": "md",
@@ -3496,8 +3496,8 @@
         {
           "ext": "docx",
           "path": "security/lib-access-control-policy.docx",
-          "sha256": "d01d9cbaa24a8aaebac3271ab41be7208d9ef162e8087ee64f230e3184b09118",
-          "bytes": 18723
+          "sha256": "bc68e64737afe2a25d3814bc82d76db60b1deb7df9120bb129d2f18b814ce0fd",
+          "bytes": 18210
         }
       ]
     },
@@ -3513,8 +3513,8 @@
         {
           "ext": "html",
           "path": "security/lib-password-mfa-policy.html",
-          "sha256": "936073cdf024682e0010390edb9017369177a7728740e0f7f895d6307fa5f1c6",
-          "bytes": 11915
+          "sha256": "a8fef1d4e70ec50230d2148e9c596310b0705dbf139acdf8f8f57acd24753a0e",
+          "bytes": 11905
         },
         {
           "ext": "md",
@@ -3531,8 +3531,8 @@
         {
           "ext": "docx",
           "path": "security/lib-password-mfa-policy.docx",
-          "sha256": "2ef02bcb3161e87f27b6c2270b7e38f27c859a62d01f3ad3050bc6fd6a9b0fcc",
-          "bytes": 18754
+          "sha256": "e248cc82e45146de1e2634d013d2980919a661dcfb594b0dc4087207b2fee223",
+          "bytes": 18233
         }
       ]
     },
@@ -3548,8 +3548,8 @@
         {
           "ext": "html",
           "path": "security/lib-staff-it-policy.html",
-          "sha256": "4a1b6639d0e984b9d10feece882d48b25d28cce256db6af18f8926d4a8f525fd",
-          "bytes": 11844
+          "sha256": "86d5da8cd49a51767da568bc44c481470e16d30fb4f9842a673c51002549a130",
+          "bytes": 11834
         },
         {
           "ext": "md",
@@ -3566,8 +3566,8 @@
         {
           "ext": "docx",
           "path": "security/lib-staff-it-policy.docx",
-          "sha256": "2cff8d5bebb54571bdc72192b90e36874498bc6208f01628acc378f3423ee1bc",
-          "bytes": 18720
+          "sha256": "e43765d3110ab204a6c7d3801a10d3d211dfe890d647ff4164de32f768dc7c35",
+          "bytes": 18209
         }
       ]
     },
@@ -3583,8 +3583,8 @@
         {
           "ext": "html",
           "path": "security/lib-backup-dr-policy.html",
-          "sha256": "f3397410d69db7d422586f174f392bf8d3ca548cd8c61292a4a6be8a3b9ba442",
-          "bytes": 12178
+          "sha256": "df835d07db78d8661d9e483e6bcc1e989b3020f28d904f479e4571de70af2121",
+          "bytes": 12168
         },
         {
           "ext": "md",
@@ -3601,8 +3601,8 @@
         {
           "ext": "docx",
           "path": "security/lib-backup-dr-policy.docx",
-          "sha256": "20232c9e1225a508f7630f34bdb5414629f71af8ce2e2d36236f4dbbc7abbd90",
-          "bytes": 18899
+          "sha256": "4a5ba277a326636df746cd9f0184c640d9ac6c9efa8cbf3a7ed9b7be4c9d3596",
+          "bytes": 18389
         }
       ]
     },
@@ -3618,8 +3618,8 @@
         {
           "ext": "html",
           "path": "executive/lib-bcp.html",
-          "sha256": "bd064c9309ef5b83bdba5ab18f58a44617b66947057de16aaa7611acdbe42be4",
-          "bytes": 11954
+          "sha256": "2d63129ade22296a6a0ac74fa2d8c785da85316939f011bf5853c1ff1c4c99b6",
+          "bytes": 11944
         },
         {
           "ext": "md",
@@ -3636,8 +3636,8 @@
         {
           "ext": "docx",
           "path": "executive/lib-bcp.docx",
-          "sha256": "9309de043ce47a010a6489002787ce868641ff950b2dc952042e954a6578bec0",
-          "bytes": 18764
+          "sha256": "255af25f9073492c6f6cfd7da853dab78326e262919addaeb54df41d52762765",
+          "bytes": 18255
         }
       ]
     },
@@ -3653,8 +3653,8 @@
         {
           "ext": "html",
           "path": "devops/lib-incident-response.html",
-          "sha256": "595cc24153c170e30b4fa5ce5f124420adc91c0805088358f0a5e8ddf2098b46",
-          "bytes": 12106
+          "sha256": "d050ee00fb7734ab0dd8ec574cec5f97109cfe1fb1f707d5eea8c5957c1141c6",
+          "bytes": 12096
         },
         {
           "ext": "md",
@@ -3671,8 +3671,8 @@
         {
           "ext": "docx",
           "path": "devops/lib-incident-response.docx",
-          "sha256": "852b86818419f56e35be69d25bd7851168505c1de2a2f7abcc5abcef2c5afc4d",
-          "bytes": 18875
+          "sha256": "32eea7f6ba93cfd204f27a8d9ed3b54be587031fb34c0e23d696c2c5abb7167f",
+          "bytes": 18364
         }
       ]
     },
@@ -3688,8 +3688,8 @@
         {
           "ext": "html",
           "path": "devops/lib-change-management.html",
-          "sha256": "745bb5975ea6befb373e713be221943ecb48f7870c7f6a101030aee3f077bc7d",
-          "bytes": 11673
+          "sha256": "9aecd6fd10ad19763be4f4cbb6a965d3ea973948ba5ee7589c126bad4d4c787c",
+          "bytes": 11663
         },
         {
           "ext": "md",
@@ -3706,8 +3706,8 @@
         {
           "ext": "docx",
           "path": "devops/lib-change-management.docx",
-          "sha256": "bd648c1c04c634d8b17629bed95a2d4ea4708614167cfbde8018edfa46a38d23",
-          "bytes": 18591
+          "sha256": "68c0198f602feb67c92a8d058b965887e853ac4d0d431b10e96e6fc9a8f4a371",
+          "bytes": 18079
         }
       ]
     },
@@ -3723,8 +3723,8 @@
         {
           "ext": "html",
           "path": "security/lib-vuln-mgmt.html",
-          "sha256": "8fdde9fe315ce6e69c480c66162e3ffe8bff6912238b067fbf7ea0b3ef6a4bf3",
-          "bytes": 11882
+          "sha256": "3c9fdb5895ad15003aa7e60d7bdd1e292bd68027340992910d3c90d8aca603b2",
+          "bytes": 11872
         },
         {
           "ext": "md",
@@ -3741,8 +3741,8 @@
         {
           "ext": "docx",
           "path": "security/lib-vuln-mgmt.docx",
-          "sha256": "7e0424988865324831c71b8252af0a5dbf77162d01455fcfa6040d678b76ff40",
-          "bytes": 18711
+          "sha256": "ee09ac0cd9d602ef8d605232c44a9f1cd527a40986c298d5b4a1aa896e7875b1",
+          "bytes": 18197
         }
       ]
     },
@@ -3758,8 +3758,8 @@
         {
           "ext": "html",
           "path": "security/lib-secrets-handling.html",
-          "sha256": "e885f8258786089ec2a360573a324aba76531da9ceb5bd03a806b2dad92afaac",
-          "bytes": 11841
+          "sha256": "0b14a811582fa95ff9472cea0abe148d22103039af100d25e078e98ab60e4e66",
+          "bytes": 11831
         },
         {
           "ext": "md",
@@ -3776,8 +3776,8 @@
         {
           "ext": "docx",
           "path": "security/lib-secrets-handling.docx",
-          "sha256": "896207fbe83d1eb52a0ecfc68a4191a3eccf853efb3dcd546371d46fb529eb60",
-          "bytes": 18703
+          "sha256": "4d82e7522af18e31b4c5dd1fae827f213ec5a5b788a5601333afbd0b9a057cde",
+          "bytes": 18192
         }
       ]
     },
@@ -3793,8 +3793,8 @@
         {
           "ext": "html",
           "path": "security/lib-remote-work-byod.html",
-          "sha256": "d2d64d4e5b664a0d55bcfb04b7e503bec8ce156e6b9889d0f4257043dd691a22",
-          "bytes": 11851
+          "sha256": "4f29ba86f405cd2d3454c0e840bdaae536c072e7d82df4470cca8649bc9f5057",
+          "bytes": 11841
         },
         {
           "ext": "md",
@@ -3811,8 +3811,8 @@
         {
           "ext": "docx",
           "path": "security/lib-remote-work-byod.docx",
-          "sha256": "cbc50c53fae26306e72b640195fff5bc08ead212b59cc90812d32f291e9a087f",
-          "bytes": 18731
+          "sha256": "8c7687b0623d96ee70d7726bcf59e86b9425b5154656048ee567b7a9b65baa92",
+          "bytes": 18220
         }
       ]
     },
@@ -3828,8 +3828,8 @@
         {
           "ext": "html",
           "path": "executive/lib-risk-register.html",
-          "sha256": "3b092c55d7f0d76476270657b72b3a37fa979c7174ab3742632c7e7473f95fbc",
-          "bytes": 11384
+          "sha256": "d9d53c807d396237bbfcd8c799c0f5c1335de169c21acca09c3859ddb95a4220",
+          "bytes": 11374
         },
         {
           "ext": "md",
@@ -3846,14 +3846,14 @@
         {
           "ext": "docx",
           "path": "executive/lib-risk-register.docx",
-          "sha256": "5afdce2fc6c330ba0508b7b5db7c0f64ee4d94951b3166a3ad860af466743ced",
-          "bytes": 18475
+          "sha256": "109257801bf3acfb6d38e99585e77af8989ceaf11358c7540b5dd4fed27c7de7",
+          "bytes": 17960
         },
         {
           "ext": "xlsx",
           "path": "executive/lib-risk-register.xlsx",
-          "sha256": "ea67d5e9ccafee940a604f764801eaffe62dc337b120d9168cca57dc96838c0e",
-          "bytes": 10322
+          "sha256": "4ddde80d572cdf584886387bde595f55d53af46326562bec166b960b94b1c4a1",
+          "bytes": 10315
         }
       ]
     },
@@ -3871,8 +3871,8 @@
         {
           "ext": "html",
           "path": "legal/lib-ropa.html",
-          "sha256": "258e31ba0ed9c48fdde03f62c59dc0fa6061c84388873931749181ef6391a53f",
-          "bytes": 11650
+          "sha256": "2f3b2e2c4c955d8d5b0aa5efa7902748eb28793c0dce50d2e14d9df57ecce768",
+          "bytes": 11640
         },
         {
           "ext": "md",
@@ -3889,14 +3889,14 @@
         {
           "ext": "docx",
           "path": "legal/lib-ropa.docx",
-          "sha256": "2e70a08ef4f0b9523c35aaf6bc1ce0bd99cc9639af2f5bc6905c6722ecf79ff2",
-          "bytes": 18633
+          "sha256": "c6f3744e4442d17836e5f420a9684eaa5d037a962f1c91f460f0cae05e544458",
+          "bytes": 18119
         },
         {
           "ext": "xlsx",
           "path": "legal/lib-ropa.xlsx",
-          "sha256": "cacff2a1daf32508c395b90b515f8c919bf6005a42dcdc5e4e0b6ea866beb166",
-          "bytes": 8033
+          "sha256": "c60ffa09c29256dc31c363e9078c31e3907b0f36618ee34d16ef027d8f0f7200",
+          "bytes": 8032
         }
       ]
     },
@@ -3912,8 +3912,8 @@
         {
           "ext": "html",
           "path": "procurement/lib-supplier-register.html",
-          "sha256": "ac72b49d78e2a77661dea0b15b5b05830fc925483b8660918f0de99201c8fedc",
-          "bytes": 11400
+          "sha256": "3ebfad6cd99d139b16a5eb65b7237c71bb9378ea63d7a1ffef0f5a4c8b1e59fa",
+          "bytes": 11390
         },
         {
           "ext": "md",
@@ -3930,14 +3930,14 @@
         {
           "ext": "docx",
           "path": "procurement/lib-supplier-register.docx",
-          "sha256": "21ec0f5dd0d01292d28b4a86b324e698242ce009ae45aad9a7f34066c92ab8a9",
-          "bytes": 18480
+          "sha256": "9f89b279ba73329e98e06dfebb7bdf33518cd52e8973cfe3298190b7de55a535",
+          "bytes": 17965
         },
         {
           "ext": "xlsx",
           "path": "procurement/lib-supplier-register.xlsx",
-          "sha256": "6760a403258161f25dd7bd3ac10969451fbf5d96c044da63a146a62023cf5353",
-          "bytes": 8780
+          "sha256": "85b2a389d0e7b8d92a2cb15aaf6ecee323a743a9bd25c8e1f3ef402d56bc9d39",
+          "bytes": 8774
         }
       ]
     },
@@ -3953,8 +3953,8 @@
         {
           "ext": "html",
           "path": "legal/lib-contract-register.html",
-          "sha256": "1c12f85b75d2c32f7d4a86b7f498982591b5472b7ee5b5e60c52b4aad33233db",
-          "bytes": 11400
+          "sha256": "6c05e8837f09ca9209f698912b7f991380581db80f96adc78667bf5cb310ac0e",
+          "bytes": 11390
         },
         {
           "ext": "md",
@@ -3971,14 +3971,14 @@
         {
           "ext": "docx",
           "path": "legal/lib-contract-register.docx",
-          "sha256": "52da2b449af700f70e875971a1238c34ad4a94f872e078d8031b89ef29f99c2d",
-          "bytes": 18481
+          "sha256": "901c3468da3e5a00b0d2301ad5100285bf012e93bd69f4ff3ec3cba4cf9c1840",
+          "bytes": 17968
         },
         {
           "ext": "xlsx",
           "path": "legal/lib-contract-register.xlsx",
-          "sha256": "777696500155bbd9e696cb76d64d12e171f2b111fdcf891cac0d10462d82916a",
-          "bytes": 9082
+          "sha256": "1caf53281bf50b11fde873f830ccff540ae00d4b9ae9b2aae0fbfaf284e9047f",
+          "bytes": 9071
         }
       ]
     },
@@ -3996,8 +3996,8 @@
         {
           "ext": "html",
           "path": "security/lib-breach-register.html",
-          "sha256": "ebccfa723f70ffbf4ec6571f46e8831ad4b4b81e72a59b8668f23240328f45c8",
-          "bytes": 11695
+          "sha256": "e784b29125b11e7dcd184b767cb352b6f07b7f7852ce6cf0660cdd2dfbf588ec",
+          "bytes": 11685
         },
         {
           "ext": "md",
@@ -4014,14 +4014,14 @@
         {
           "ext": "docx",
           "path": "security/lib-breach-register.docx",
-          "sha256": "acbe5322e44a4c70c78065ec7d247d99d42824204d2c70b75980b5b319e94db9",
-          "bytes": 18650
+          "sha256": "af9f13c25ac693353e0e80b0241d103e2fc372382fdd8b3b13bcca048a863179",
+          "bytes": 18135
         },
         {
           "ext": "xlsx",
           "path": "security/lib-breach-register.xlsx",
-          "sha256": "06c103b1c1470009c557022903780418504ff8c506f743ea76176793f52bb6e6",
-          "bytes": 9394
+          "sha256": "3fcd62c7a6fafd42c9060f0a0f5b8665a51436af9fa208f8edde542e9387994f",
+          "bytes": 9385
         }
       ]
     },
@@ -4037,8 +4037,8 @@
         {
           "ext": "html",
           "path": "product/lib-prd.html",
-          "sha256": "50dc4c8ab413e4bba781360d21bfd5fa3d6ffc0ac00669cb81d2a7d20160cc21",
-          "bytes": 11862
+          "sha256": "e95bff520a421dcaf08f2d62b586ed176125af0d3f1d37a7438b271bb96df9e8",
+          "bytes": 11852
         },
         {
           "ext": "md",
@@ -4055,8 +4055,8 @@
         {
           "ext": "docx",
           "path": "product/lib-prd.docx",
-          "sha256": "f6acfeac1fef5c528ffce3db3401ebbbe8ac92f02520d016af05ebdd9c11db70",
-          "bytes": 18766
+          "sha256": "6679e283872fb038d2b1731b58822ec578e807599dc733c00bfd6c87d5a534d5",
+          "bytes": 18258
         }
       ]
     },
@@ -4072,8 +4072,8 @@
         {
           "ext": "html",
           "path": "devops/lib-adr.html",
-          "sha256": "53664d6aecfa48041b6d66cc9e184516c58834631717dac68a6e96f94a5829d5",
-          "bytes": 11729
+          "sha256": "58cf86cdcdee718dbcb5a358e0107d1185034ef51e8f0ce5f3b7e1d96ba55b99",
+          "bytes": 11719
         },
         {
           "ext": "md",
@@ -4090,8 +4090,8 @@
         {
           "ext": "docx",
           "path": "devops/lib-adr.docx",
-          "sha256": "f289228b27f7aa285999a5ba771babd8d88d16dc100eca9a4298c79ebb6f8f98",
-          "bytes": 18692
+          "sha256": "87a2a67c5460785c4d348d017623c7eaf67675a4a81190130e2672ffded54ad8",
+          "bytes": 18186
         }
       ]
     },
@@ -4107,8 +4107,8 @@
         {
           "ext": "html",
           "path": "devops/lib-release-sop.html",
-          "sha256": "b210dc819c9cb24bab3ceb84df6b51eb29d832f039c71b380f3e3a835c21d283",
-          "bytes": 11629
+          "sha256": "a06000b949b49ed745ae7857fcf52e71e7691e7f70e24e3a15c7a7db06900efa",
+          "bytes": 11619
         },
         {
           "ext": "md",
@@ -4125,8 +4125,8 @@
         {
           "ext": "docx",
           "path": "devops/lib-release-sop.docx",
-          "sha256": "7d0d28a378150f39907890d16989e528e7c2c2522fca3add251a9b86673fc3a2",
-          "bytes": 18574
+          "sha256": "d95c2053df46131df1d1030d1c36d2bb71d964debda14ffb955d0ea2d5496b4d",
+          "bytes": 18060
         }
       ]
     },
@@ -4142,8 +4142,8 @@
         {
           "ext": "html",
           "path": "devops/lib-test-plan.html",
-          "sha256": "063754c34f69e3e66d6bf2073f8562e629d3fb8c05f7909da8f4317da9af6cb8",
-          "bytes": 11686
+          "sha256": "584a4acd8df3b6d1cd5791ebef1d16884f34225ae51fcb91c74a6cc6976b11e3",
+          "bytes": 11676
         },
         {
           "ext": "md",
@@ -4160,8 +4160,8 @@
         {
           "ext": "docx",
           "path": "devops/lib-test-plan.docx",
-          "sha256": "d324431cb6d09857adb191e00d983c1a91a9c201e38fc44832fdceb86c2836e1",
-          "bytes": 18661
+          "sha256": "2bd3bba2584b9ddfd6d20a7d833e1e2929749d37236d141908ace731d43d843f",
+          "bytes": 18153
         }
       ]
     },
@@ -4177,8 +4177,8 @@
         {
           "ext": "html",
           "path": "devops/lib-postmortem.html",
-          "sha256": "48a79d7abb36446c79a840c1da086771e929acda8dc9b9b4ddf005610639223f",
-          "bytes": 11677
+          "sha256": "7376c2e11672e36a2f0731e9c2650866745d15d1406204be98499010566ac018",
+          "bytes": 11667
         },
         {
           "ext": "md",
@@ -4195,8 +4195,8 @@
         {
           "ext": "docx",
           "path": "devops/lib-postmortem.docx",
-          "sha256": "859f9891fd8eda5920efc350f9170580df95e390c761b337bc63d5dce85a1741",
-          "bytes": 18686
+          "sha256": "5fef328804bcc53452ac7a6a31e1723f70df1570e690aced265f61c0ec3426d7",
+          "bytes": 18179
         }
       ]
     },
@@ -4212,8 +4212,8 @@
         {
           "ext": "html",
           "path": "devops/lib-runbook.html",
-          "sha256": "3660e74406e843bac698cb77dbac11cdff5783fe1cb3d2c9be3f091d4b77ef4f",
-          "bytes": 11615
+          "sha256": "efbb4b60a917a70f3e08058dd457b1bf720d6940d2f22c08770285e47f1c3073",
+          "bytes": 11605
         },
         {
           "ext": "md",
@@ -4230,8 +4230,8 @@
         {
           "ext": "docx",
           "path": "devops/lib-runbook.docx",
-          "sha256": "9d1e4d3a3c1012a79e1e74cfc216c56cf3dbe079a62ff84ea435733c341bd09d",
-          "bytes": 18657
+          "sha256": "da82e1e34908a2f60de843f450acbb2fd77c9aff3dbb22aedf165fcef01e79c0",
+          "bytes": 18149
         }
       ]
     },
@@ -4247,8 +4247,8 @@
         {
           "ext": "html",
           "path": "devops/lib-oncall.html",
-          "sha256": "ab8ae28ac86e1740c87ba95708c757ab20f81121e77558ac84f308e7f419bfee",
-          "bytes": 11717
+          "sha256": "ff34bd052514da0e5c17ccd26ca833ddf837ab780b7f5fd0b56d5874a6a28d4d",
+          "bytes": 11707
         },
         {
           "ext": "md",
@@ -4265,8 +4265,8 @@
         {
           "ext": "docx",
           "path": "devops/lib-oncall.docx",
-          "sha256": "4b9247bd5a0a2e372cc8ad47b4056241347b6cbf2cfb26ad3aa3d92aa8ce5276",
-          "bytes": 18699
+          "sha256": "f3b0e102be26db81237d4e805c598fc08bfe92a23bca8842cad6f514308adcda",
+          "bytes": 18193
         }
       ]
     },
@@ -4282,8 +4282,8 @@
         {
           "ext": "html",
           "path": "aibrain/lib-model-eval.html",
-          "sha256": "59ea9b748c2b7b6bfb87a8f8a9f312b8f6c38864ba29f174949f878edf4e1b8b",
-          "bytes": 11768
+          "sha256": "d4eb604152ff539ac5eeead0ad588793d6450f68fe7821611c9465c32fb3f956",
+          "bytes": 11758
         },
         {
           "ext": "md",
@@ -4300,8 +4300,8 @@
         {
           "ext": "docx",
           "path": "aibrain/lib-model-eval.docx",
-          "sha256": "c37b73c73b44a844a9d5e26de085c78dd8c5394a75ca3c775aad7f08d7633533",
-          "bytes": 18736
+          "sha256": "2ad3c8329776f0c26209ccc45ffecdc3eb641a5f5dca3d6fee9e73d5f29a8f40",
+          "bytes": 18233
         }
       ]
     },
@@ -4317,8 +4317,8 @@
         {
           "ext": "html",
           "path": "procurement/lib-rfq.html",
-          "sha256": "af2156b37ca2166e588cc8bac4e98ddf6b2b36340580a293b9a6c1e11a5d039b",
-          "bytes": 11767
+          "sha256": "6c5859671dc81e0152f479c425eff60072cb0edd77dea1af10405b4c54941cc1",
+          "bytes": 11757
         },
         {
           "ext": "md",
@@ -4335,8 +4335,8 @@
         {
           "ext": "docx",
           "path": "procurement/lib-rfq.docx",
-          "sha256": "834181e7fa48cda00733d4a599580e021d0405aba2b32f80c02f098638a8bd10",
-          "bytes": 18740
+          "sha256": "b6c7943bd55215e61454a4b891a79c5810b0432d987381f13b131646d3c82e43",
+          "bytes": 18233
         }
       ]
     },
@@ -4352,8 +4352,8 @@
         {
           "ext": "html",
           "path": "government/lib-tender-checklist.html",
-          "sha256": "f4136ee79de747967d87499f1f9546e6c716708729dbbf936178f365069900a6",
-          "bytes": 12017
+          "sha256": "66d3f261e2350514cb99fc2d630ca1b6fe3f64919023f893f12c36936cdeed44",
+          "bytes": 12007
         },
         {
           "ext": "md",
@@ -4370,8 +4370,8 @@
         {
           "ext": "docx",
           "path": "government/lib-tender-checklist.docx",
-          "sha256": "a1659296a4d35f4798e8a7d1658559ef3c03f00adcadf1c68796b4f54a392dc4",
-          "bytes": 18764
+          "sha256": "f89b7225c82873a2ce8ce190ce40e15d85db39a201b0eb649035ea4c866dda40",
+          "bytes": 18250
         }
       ]
     },
@@ -4387,8 +4387,8 @@
         {
           "ext": "html",
           "path": "government/lib-grant-checklist.html",
-          "sha256": "de03d33c683fecb053c1cbd7b480b4eb4d68a97c0c533ba8912b2ca57f0b5759",
-          "bytes": 11633
+          "sha256": "dbc867391caf6528edcb418bbb8cfb1fd6c1c9213f6c2d487322cf1bd44f22d0",
+          "bytes": 11623
         },
         {
           "ext": "md",
@@ -4405,8 +4405,8 @@
         {
           "ext": "docx",
           "path": "government/lib-grant-checklist.docx",
-          "sha256": "4776595d4522f676bb33fed3944e8ecf41dbf9a438f3ec32e8ecbb4f7c63aba9",
-          "bytes": 18580
+          "sha256": "1b3c73d46a6382e974c2cd84120ac1d48c2316381a718f5dc74014bba640331d",
+          "bytes": 18071
         }
       ]
     },
@@ -4424,8 +4424,8 @@
         {
           "ext": "html",
           "path": "government/lib-moa.html",
-          "sha256": "e8b38c14ac97981c4e84a4e8cbd514f6511464e0778ad3f2c98a8f7590f41f1e",
-          "bytes": 12262
+          "sha256": "d37482d47bc0eef1d0139d103cf9568dd516ae6dd49ce9c185f544ce4ef82dc7",
+          "bytes": 12252
         },
         {
           "ext": "md",
@@ -4442,8 +4442,8 @@
         {
           "ext": "docx",
           "path": "government/lib-moa.docx",
-          "sha256": "7f13a57c5f504066e27cbe1633108c4e91cb5f3c1050451336e8c4de4d902aa9",
-          "bytes": 18942
+          "sha256": "002e7cc05499eb753fd91ed55c01b2f237fc2d133e664c4668d3fe08bab7f42d",
+          "bytes": 18437
         }
       ]
     }

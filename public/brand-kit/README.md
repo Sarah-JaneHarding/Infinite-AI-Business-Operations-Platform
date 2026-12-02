@@ -1,7 +1,7 @@
 # Infinite-AI brand asset kit
 
 Tagline: EDUCATE - INNOVATE - TRANSFORM
-Contact: 10 Jellicoe Street, Pinetown, KwaZulu-Natal, 3610, South Africa | +27 611 939 620 | infinite-ai-ecosystem@protonmail.com
+Contact: 10 Jellicoe Street, Pinetown, KwaZulu-Natal, 3610, South Africa | +27 611 939 620 | founders@infinite-ai.co.za
 
 Start with `Infinite-AI-Brand-Guidelines.html` (or the PDF). It lists every file, its size and what it is for.
 

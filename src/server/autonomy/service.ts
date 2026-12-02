@@ -13,6 +13,7 @@ export interface AutonomyDeps {
   store: LedgerStore;
   runner: Runner;
   now?: () => Date;
+  allowSoloActivation?: (actor: string) => boolean;
 }
 
 const DAY = 86_400_000;
@@ -102,17 +103,18 @@ export class AutonomyService {
     return o;
   }
 
-  /** A different person activates it, and it is dry-run again first: contracts and facts may have changed since it was proposed. */
+  /** Another person activates it unless solo CEO/Founder activation is permitted. Always dry-run again first. */
   async activate(actor: string | null, id: string, note: string): Promise<StandingOrder> {
     const by = this.human(actor);
     const o = this.order(id);
     if (o.status === 'REVOKED') throw new OrderRefused(409, 'a revoked order cannot be activated');
     if (o.status === 'ACTIVE') throw new OrderRefused(409, 'the order is already active');
-    if (o.status === 'PROPOSED' && by === o.proposedBy) throw new OrderRefused(403, 'A different person from the proposer must activate an order.');
+    const soloAllowed = this.deps.allowSoloActivation?.(by) === true;
+    if (o.status === 'PROPOSED' && by === o.proposedBy && !soloAllowed) throw new OrderRefused(403, 'A different person from the proposer must activate an order.');
     const dry = await this.deps.runner.dryRun(o);
     if (!dry.passed) throw this.dryRunFailure(dry);
     const next = this.save(o, { status: 'ACTIVE', activatedBy: by, statusNote: (note ?? '').trim().slice(0, 300) });
-    await this.audit(o.status === 'PAUSED' ? 'autonomy.order.resumed' : 'autonomy.order.activated', by, id, { note: next.statusNote });
+    await this.audit(o.status === 'PAUSED' ? 'autonomy.order.resumed' : 'autonomy.order.activated', by, id, { note: next.statusNote, ...(by === o.proposedBy ? { soloActivation: true } : {}) });
     return next;
   }
 

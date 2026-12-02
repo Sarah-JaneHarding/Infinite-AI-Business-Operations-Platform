@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { BRAND, addressOneLine } from '../../src/brand';
+import { schoolQuote } from '../../src/departments/calc';
+import { learningEngine } from '../../src/core/learningEngine';
 import { 
   ZONES, 
   BOUNDARIES, 
@@ -40,7 +43,8 @@ import {
   RotateCcw,
   Eye,
   Lock,
-  GitPullRequest
+  Edit3,
+  Download
 } from 'lucide-react';
 
 export type EcoChapter = 'home' | 'problem' | 'ecosystem' | 'how' | 'roles' | 'trust' | 'pd' | 'start';
@@ -79,6 +83,67 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
 
   // Chapter 6 states
   const [openCourses, setOpenCourses] = useState<Record<number, boolean>>({});
+
+  // Dynamic Calculator State
+  const [calcLearners, setCalcLearners] = useState<number>(450);
+  const [calcEducators, setCalcEducators] = useState<number>(25);
+  const quoteResults = schoolQuote(calcLearners, calcEducators);
+
+  // Editable Showcase Mode & Persisted Overrides
+  interface ShowcaseOverrides {
+    heroBadge: string;
+    heroHeadline: string;
+    heroHighlight: string;
+    heroBody: string;
+    lawsHeadline: string;
+    lawsIntro: string;
+    calcNotice: string;
+    standingPrinciple: string;
+    footerSummary: string;
+  }
+  const DEFAULT_OVERRIDES: ShowcaseOverrides = {
+    heroBadge: `${BRAND.name} · ${BRAND.tagline}`,
+    heroHeadline: 'Every school is an ecosystem.',
+    heroHighlight: 'We built the one that was missing.',
+    heroBody: `${BRAND.product} is the living system underneath the school day — the soil that holds your curriculum, the roots that remember every learner, and the continuous Learning Engine that improves only under human ratification.`,
+    lawsHeadline: "Every ecosystem runs on laws that can't be broken.",
+    lawsIntro: 'Ours has four. These are cryptographic assertions and a closed 8-stage Learning Engine written directly into code.',
+    calcNotice: 'This is an estimated cost calculated from baseline financial parameters. Actual cost depends on your school model subscription tier, module add-ons, and real-time LLM API usage.',
+    standingPrinciple: 'AI drafts. The teacher decides. Always.',
+    footerSummary: `${BRAND.product} (${BRAND.tagline}) · Multi-tenant SaaS for South African primary schools grounded in CAPS, ATP, SIAS, and POPIA §72.`,
+  };
+  const OVERRIDE_KEY = 'ia_ecosystem_showcase_overrides';
+  const [editMode, setEditMode] = useState(false);
+  const [overrides, setOverrides] = useState<ShowcaseOverrides>(() => {
+    if (typeof window === 'undefined') return DEFAULT_OVERRIDES;
+    try {
+      const raw = localStorage.getItem(OVERRIDE_KEY);
+      return raw ? { ...DEFAULT_OVERRIDES, ...(JSON.parse(raw) as Partial<ShowcaseOverrides>) } : DEFAULT_OVERRIDES;
+    } catch {
+      return DEFAULT_OVERRIDES;
+    }
+  });
+  const updateOverride = (k: keyof ShowcaseOverrides, val: string) => {
+    setOverrides((prev) => {
+      const next = { ...prev, [k]: val };
+      try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
+  const resetOverrides = () => {
+    setOverrides(DEFAULT_OVERRIDES);
+    try { localStorage.removeItem(OVERRIDE_KEY); } catch { /* ignore */ }
+  };
+  const exportOverrides = () => {
+    const blob = new Blob([JSON.stringify({ brand: BRAND.name, overrides }, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'infinite-ai-ecosystem-showcase.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  const [leTick, setLeTick] = useState(0);
 
   // Chapter 7 Form State
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -147,30 +212,39 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
           <div className="flex items-center gap-3">
             <button 
               onClick={() => navigateTo('home')}
-              className="flex items-center gap-2 text-left focus:outline-none group"
+              className="flex items-center gap-2.5 text-left focus:outline-none group"
             >
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 via-cyan-400 to-emerald-400 flex items-center justify-center p-0.5 shadow-md shadow-violet-500/20">
-                <div className="w-full h-full bg-[#05070F] rounded-[6px] flex items-center justify-center text-xs font-bold text-cyan-300">
-                  ∞
-                </div>
-              </div>
+              <img src={BRAND.assets.logoSmall} alt={BRAND.name} width={30} height={30} className="rounded-lg border border-cyan-500/30" />
               <div>
                 <span className="font-bold text-sm tracking-wide text-white group-hover:text-cyan-300 transition-colors">
-                  INFINITE-<span className="text-cyan-400">AI</span>
+                  {BRAND.name}
                 </span>
-                <span className="hidden sm:inline-block ml-2 text-[10px] px-2 py-0.5 rounded-full bg-cyan-950/40 text-cyan-300 border border-cyan-500/30">
-                  Education Ecosystem
+                <span className="hidden sm:inline-block ml-2 text-[10px] font-mono text-cyan-300">
+                  {BRAND.tagline}
                 </span>
               </div>
             </button>
 
-            {navHistory.length > 0 && (
+            {onSwitchToOps && (
               <button
-                onClick={navigateBack}
+                type="button"
+                onClick={onSwitchToOps}
+                className="btn-s flex items-center gap-1 text-xs py-1 px-2.5 border-amber-500/40 text-amber-300 hover:text-white"
+                title="Back to Business Operations Platform"
+              >
+                <ArrowLeft className="w-3 h-3" />
+                <span>Back to Ops</span>
+              </button>
+            )}
+
+            {(navHistory.length > 0 || activeChapter !== 'home') && (
+              <button
+                type="button"
+                onClick={() => (navHistory.length > 0 ? navigateBack() : navigateTo('home'))}
                 className="btn-s flex items-center gap-1 text-xs py-1 px-2.5 border-cyan-500/30 text-cyan-300 hover:text-white"
               >
                 <ArrowLeft className="w-3 h-3" />
-                <span>Back</span>
+                <span>{navHistory.length > 0 ? 'Back' : 'Overview'}</span>
               </button>
             )}
           </div>
@@ -220,17 +294,44 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
               PD Courses
             </button>
           </div>
+          <div className="md:hidden">
+            <select
+              aria-label="Jump to Showcase chapter"
+              value={activeChapter}
+              onChange={(e) => navigateTo(e.target.value as EcoChapter)}
+              className="inp !py-1 text-xs bg-[#080E1E] text-cyan-300 border-cyan-500/30"
+            >
+              <option value="home">Overview</option>
+              <option value="problem">01 · The Problem</option>
+              <option value="ecosystem">02 · 7 Habitats</option>
+              <option value="how">03 · How It Works</option>
+              <option value="roles">04 · Who It's For</option>
+              <option value="trust">05 · Trust &amp; Laws</option>
+              <option value="pd">06 · PD Courses</option>
+              <option value="start">07 · Start Pilot</option>
+            </select>
+          </div>
 
           <div className="flex items-center gap-2">
-            <a
-              href="https://github.com/Sarah-JaneHarding/infinite-ai-ecosystem"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-g text-xs py-1 px-3 flex items-center gap-1.5 text-[#CBD5E1] hover:text-white border-[rgba(148,163,255,0.2)]"
+            <button
+              type="button"
+              onClick={() => setEditMode((e) => !e)}
+              className={`btn text-xs py-1 px-2.5 flex items-center gap-1 border ${editMode ? 'border-emerald-400 bg-emerald-950/50 text-emerald-300' : 'border-cyan-500/30 text-cyan-300'}`}
             >
-              <GitPullRequest className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden sm:inline font-mono">GitHub Repo</span>
-            </a>
+              <Edit3 className="w-3.5 h-3.5" />
+              <span>{editMode ? 'Done Editing' : 'Edit Showcase'}</span>
+            </button>
+
+            {editMode && (
+              <>
+                <button type="button" onClick={exportOverrides} className="btn text-xs py-1 px-2 text-slate-200 border-slate-600">
+                  <Download className="w-3.5 h-3.5" />
+                </button>
+                <button type="button" onClick={resetOverrides} className="btn text-xs py-1 px-2 text-rose-300 border-rose-500/30" title="Reset Showcase Copy">
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              </>
+            )}
 
             <button
               onClick={() => navigateTo('start')}
@@ -266,27 +367,52 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
               <div className="relative z-10 max-w-4xl space-y-6">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs font-mono">
                   <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                  <span>INFINITE-AI · Brain-Powered Education Ecosystem</span>
+                  <span>{overrides.heroBadge}</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-                  Every school is an ecosystem.{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
-                    We built the one that was missing.
-                  </span>
-                </h1>
+                {editMode ? (
+                  <div className="space-y-2 p-4 rounded-xl bg-[#070E20] border border-emerald-500/40">
+                    <label className="block text-[11px] font-mono text-emerald-300">
+                      Hero Badge
+                      <input className="inp w-full mt-1" value={overrides.heroBadge} onChange={(e) => updateOverride('heroBadge', e.target.value)} />
+                    </label>
+                    <label className="block text-[11px] font-mono text-emerald-300">
+                      Hero Headline
+                      <input className="inp w-full mt-1" value={overrides.heroHeadline} onChange={(e) => updateOverride('heroHeadline', e.target.value)} />
+                    </label>
+                    <label className="block text-[11px] font-mono text-emerald-300">
+                      Hero Highlight
+                      <input className="inp w-full mt-1" value={overrides.heroHighlight} onChange={(e) => updateOverride('heroHighlight', e.target.value)} />
+                    </label>
+                    <label className="block text-[11px] font-mono text-emerald-300">
+                      Hero Description
+                      <textarea className="inp w-full mt-1" rows={3} value={overrides.heroBody} onChange={(e) => updateOverride('heroBody', e.target.value)} />
+                    </label>
+                  </div>
+                ) : (
+                  <>
+                    <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
+                      {overrides.heroHeadline}{' '}
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
+                        {overrides.heroHighlight}
+                      </span>
+                    </h1>
 
-                <p className="text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-2xl">
-                  INFINITE-AI is not another app for teachers to learn. It's the living system underneath the school day — the soil that holds your curriculum, the roots that remember every learner, and the quiet discipline that ensures a machine never makes a decision that belongs to a human.
-                </p>
+                    <p className="text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-2xl">
+                      {overrides.heroBody}
+                    </p>
+                  </>
+                )}
 
                 {/* Core Affirmations */}
-                <div className="flex flex-wrap items-center gap-2 pt-2">
-                  <span className="chip border-amber-500/30 bg-amber-950/30 text-amber-300 font-semibold">AI drafts</span>
-                  <span className="chip border-cyan-500/30 bg-cyan-950/30 text-cyan-300 font-semibold">The teacher decides</span>
-                  <span className="chip border-emerald-500/30 bg-emerald-950/30 text-emerald-300 font-semibold">Always</span>
-                  <span className="chip">🇿🇦 CAPS · ATP · SIAS grounded</span>
-                  <span className="chip">🔐 POPIA-safe · af-south-1 residency</span>
+                <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono text-[#CBD5E1]">
+                  <span>{overrides.standingPrinciple}</span>
+                  <span>·</span>
+                  <span className="text-cyan-300">CAPS · ATP · SIAS grounded</span>
+                  <span>·</span>
+                  <span className="text-emerald-300">POPIA §72 · af-south-1 residency</span>
+                  <span>·</span>
+                  <span className="text-amber-300">8-Stage Learning Engine Live</span>
                 </div>
 
                 {/* CTAs */}
@@ -851,12 +977,19 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
           <div className="space-y-12 animate-fadeIn">
             <div className="text-center max-w-3xl mx-auto space-y-3">
               <p className="kick text-cyan-400">Chapter 03 · How We Solve It</p>
-              <h1 className="text-3xl sm:text-5xl font-bold">
-                Every ecosystem runs on laws <span className="grad">that can't be broken.</span>
-              </h1>
-              <p className="text-xs sm:text-sm text-[#CBD5E1]">
-                Ours has four. These are not marketing slogans — they are cryptographic assertions written directly into code. Ask the system to show its work, and it will.
-              </p>
+              {editMode ? (
+                <div className="space-y-2 p-4 rounded-xl bg-[#070E20] border border-emerald-500/40 text-left">
+                  <input className="inp w-full text-sm font-bold" value={overrides.lawsHeadline} onChange={(e) => updateOverride('lawsHeadline', e.target.value)} />
+                  <textarea className="inp w-full text-xs" rows={2} value={overrides.lawsIntro} onChange={(e) => updateOverride('lawsIntro', e.target.value)} />
+                </div>
+              ) : (
+                <>
+                  <h1 className="text-3xl sm:text-5xl font-bold">
+                    <span className="grad">{overrides.lawsHeadline}</span>
+                  </h1>
+                  <p className="text-xs sm:text-sm text-[#CBD5E1]">{overrides.lawsIntro}</p>
+                </>
+              )}
             </div>
 
             {/* Four Unbreakable Laws */}
@@ -989,6 +1122,69 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
                   <p className="text-[10px] text-[#CBD5E1]">🗓 Review timeline: {activeLearnerObj.review}</p>
                 </div>
               </div>
+            </div>
+
+            {/* 8-Stage Learning Engine Showcase (LE_LOOP + Live Memory Telemetry) */}
+            <div className="panel p-6 sm:p-8 space-y-6 border-emerald-500/30 bg-[#081523]">
+              {(() => {
+                void leTick;
+                const liveSignals = learningEngine.getSignals();
+                const liveRules = learningEngine.getCandidateRules();
+                const ratifiedCount = liveRules.filter((r) => r.status === 'RATIFIED').length;
+                return (
+                  <>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <p className="kick text-emerald-400">Continuous Learning Engine · LE-LOOP</p>
+                        <h2 className="text-2xl font-bold text-white mt-1">An ecosystem that remembers and learns</h2>
+                        <p className="text-xs text-[#CBD5E1] mt-1">
+                          Every teacher edit, approval, and rejection becomes a de-identified learning signal. Candidate prompt improvements never self-promote — they pass golden evals and wait for human ratification.
+                        </p>
+                      </div>
+                      <div className="font-mono text-xs text-emerald-300 shrink-0">
+                        {liveSignals.length} live signals · {ratifiedCount} ratified rules
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {LE_LOOP.map((stage) => (
+                        <button
+                          key={stage.k}
+                          type="button"
+                          onClick={() => setSelectedLeLoop(stage.k)}
+                          className={`p-3 rounded-lg text-left transition-all border ${selectedLeLoop === stage.k ? 'border-emerald-400 bg-emerald-950/35 text-white' : 'border-[rgba(148,163,255,0.12)] bg-[#050C17] text-[#CBD5E1] hover:border-emerald-500/40'}`}
+                        >
+                          <span className="font-mono font-bold text-xs text-emerald-400 block">{stage.n}</span>
+                          <span className="text-xs font-semibold block mt-1">{stage.t}</span>
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="panel2 p-4 border-emerald-500/30 bg-[#040B14] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                      <div className="space-y-1">
+                        <div className="font-bold text-sm text-emerald-300">{activeLeObj.n} · {activeLeObj.t}</div>
+                        <p className="text-[#CBD5E1] leading-relaxed">{activeLeObj.d}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          learningEngine.recordSignal({
+                            agentId: 'curriculum-planner',
+                            dept: 'curriculum',
+                            type: 'APPROVAL',
+                            actor: BRAND.founder.name,
+                            summary: 'Showcase interactive demonstration signal: human ratified Grade 4 lesson clarity improvement.',
+                          });
+                          setLeTick((t) => t + 1);
+                        }}
+                        className="btn btn-p text-xs py-2 px-3.5 shrink-0"
+                      >
+                        Log Learning Signal
+                      </button>
+                    </div>
+                  </>
+                );
+              })()}
             </div>
 
             {/* Build Seasons 00 to 18 */}
@@ -1390,28 +1586,82 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
                   </div>
                 </div>
 
-                {/* Accessible School Pricing Callout */}
-                <div className="panel2 p-4 border border-emerald-500/30 bg-[#07171E] space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="kick text-[10px] text-emerald-400">AFFORDABLE SCHOOL PRICING</span>
+                {/* Dynamic School Cost Calculator */}
+                <div className="panel p-5 border border-emerald-500/40 bg-[#07171E] space-y-4 text-xs">
+                  <div className="flex items-center justify-between border-b border-emerald-500/20 pb-2">
+                    <div>
+                      <span className="kick text-[10px] text-emerald-400">FINANCIAL MODEL CALCULATOR</span>
+                      <h4 className="font-bold text-white text-sm mt-0.5">Dynamic School Cost Estimator</h4>
+                    </div>
                     <span className="chip text-[10px] border-emerald-500/30 text-emerald-300 font-mono">
-                      R4,000 / month (ZAR)
+                      Business Planning Package Model
                     </span>
                   </div>
-                  <p className="text-xs text-[#E9EDF8] font-bold">
-                    Transparent Single-Subscription Rate Per Institution
+
+                  <p className="text-[#CBD5E1] leading-relaxed">
+                    Enter your school's staff users (educators) and total learner enrollment below to calculate estimated monthly and annual costs based on our official financial model.
                   </p>
-                  <p className="text-[11px] text-[#CBD5E1] leading-relaxed">
-                    Includes all 46 specialist AI agents, unlimited teacher lesson &amp; assessment drafts, SIAS case coordination, and af-south-1 POPIA data protection. No student-head taxes or hidden per-seat licensing.
-                  </p>
+
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    <label className="space-y-1 block">
+                      <span className="font-semibold text-slate-300">Staff / Educators</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={500}
+                        value={calcEducators}
+                        onChange={e => setCalcEducators(Math.max(1, Number(e.target.value) || 0))}
+                        className="inp w-full"
+                      />
+                    </label>
+                    <label className="space-y-1 block">
+                      <span className="font-semibold text-slate-300">Total Learners</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={5000}
+                        value={calcLearners}
+                        onChange={e => setCalcLearners(Math.max(1, Number(e.target.value) || 0))}
+                        className="inp w-full"
+                      />
+                    </label>
+                  </div>
+
+                  {/* Calculated Results Table */}
+                  <div className="rounded-lg bg-[#040812] border border-emerald-500/30 p-3 space-y-2 font-mono">
+                    <div className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">Calculated Estimates:</div>
+                    {quoteResults.map((q, idx) => (
+                      <div key={idx} className="flex justify-between items-center text-[11px] border-b border-slate-800/60 pb-1">
+                        <span className="text-slate-300">{q.label}</span>
+                        <span className="font-bold text-emerald-300">
+                          {q.value !== null ? (q.unit === 'R' ? `R ${q.value.toLocaleString('en-ZA', { maximumFractionDigits: 2 })}` : `${q.value.toFixed(2)} ${q.unit}`) : 'n/a'}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Required Disclaimer */}
+                  <div className="p-3 rounded-lg bg-amber-950/30 border border-amber-500/40 text-amber-200 text-[11px] leading-relaxed space-y-1">
+                    <div className="font-bold flex items-center gap-1.5">
+                      <span>Estimated Cost Notice</span>
+                    </div>
+                    {editMode ? (
+                      <textarea className="inp w-full text-xs" rows={2} value={overrides.calcNotice} onChange={(e) => updateOverride('calcNotice', e.target.value)} />
+                    ) : (
+                      <p>{overrides.calcNotice}</p>
+                    )}
+                  </div>
                 </div>
 
-                {/* Trust Badges */}
-                <div className="flex flex-wrap gap-2 pt-2 text-xs">
-                  <span className="chip border-cyan-500/30 text-cyan-300">🇿🇦 af-south-1 residency</span>
-                  <span className="chip border-emerald-500/30 text-emerald-300">🔐 POPIA-aligned</span>
-                  <span className="chip border-amber-500/30 text-amber-300">🧑‍🏫 Human-in-the-loop</span>
-                  <span className="chip border-violet-500/30 text-violet-300">📚 CAPS & ATP grounded</span>
+                {/* Direct Contact Card with Matching Email */}
+                <div className="panel2 p-4 border border-cyan-500/30 bg-[#060D1A] space-y-2 text-xs">
+                  <p className="kick text-[10px] text-cyan-400">Direct Deployment Desk · {BRAND.name}</p>
+                  <p className="text-white font-medium">{addressOneLine}</p>
+                  <div className="space-y-1 font-mono text-[11px] text-cyan-300 pt-1">
+                    <p>Email: <a href={`mailto:${BRAND.email}`} className="underline hover:text-white">{BRAND.email}</a></p>
+                    <p>Phone: <a href={`tel:${BRAND.phoneTel}`} className="underline hover:text-white">{BRAND.phone}</a></p>
+                    <p>Domain: {BRAND.domain}</p>
+                  </div>
                 </div>
               </div>
 
@@ -1565,6 +1815,69 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
             </div>
           </div>
         )}
+        {/* Bottom Chapter Back / Next Navigation Bar */}
+        {(() => {
+          const order: { id: EcoChapter; label: string }[] = [
+            { id: 'home', label: 'Overview' },
+            { id: 'problem', label: '01 · The Problem' },
+            { id: 'ecosystem', label: '02 · 7 Habitats' },
+            { id: 'how', label: '03 · How It Works' },
+            { id: 'roles', label: '04 · Who It’s For' },
+            { id: 'trust', label: '05 · Trust & Laws' },
+            { id: 'pd', label: '06 · PD Courses' },
+            { id: 'start', label: '07 · Start Pilot' },
+          ];
+          const idx = order.findIndex((c) => c.id === activeChapter);
+          const prevChap = idx > 0 ? order[idx - 1] : null;
+          const nextChap = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
+          return (
+            <div className="mt-14 pt-6 border-t border-[rgba(148,163,255,0.16)] flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {(navHistory.length > 0 || activeChapter !== 'home') && (
+                  <button
+                    type="button"
+                    onClick={() => (navHistory.length > 0 ? navigateBack() : navigateTo('home'))}
+                    className="btn-s flex items-center gap-1.5 text-xs py-2 px-3.5 text-cyan-300 border-cyan-500/30"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>{navHistory.length > 0 ? 'Back' : 'Back to Overview'}</span>
+                  </button>
+                )}
+                {prevChap && (
+                  <button
+                    type="button"
+                    onClick={() => navigateTo(prevChap.id)}
+                    className="btn-s flex items-center gap-1.5 text-xs py-2 px-3.5"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>Previous: {prevChap.label}</span>
+                  </button>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {activeChapter !== 'home' && (
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('home')}
+                    className="btn-s text-xs py-2 px-3"
+                  >
+                    Overview
+                  </button>
+                )}
+                {nextChap && (
+                  <button
+                    type="button"
+                    onClick={() => navigateTo(nextChap.id)}
+                    className="btn btn-p flex items-center gap-1.5 text-xs py-2 px-4"
+                  >
+                    <span>Next: {nextChap.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })()}
       </main>
 
       {/* Website Footer */}
@@ -1572,16 +1885,20 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-3 gap-8">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-sm text-white">INFINITE-<span className="text-cyan-400">AI</span></span>
-              <span className="chip text-[9px] py-0 px-1.5 border-emerald-500/30 text-emerald-300 font-mono">
-                Product Showcase
-              </span>
+              <img src={BRAND.assets.logoSmall} alt={BRAND.name} width={24} height={24} className="rounded" />
+              <span className="font-bold text-sm text-white">{BRAND.name}</span>
+              <span className="font-mono text-[10px] text-cyan-300">{BRAND.tagline}</span>
             </div>
-            <p className="text-[11px] leading-relaxed text-[#CBD5E1]">
-              Brain-Powered Education Ecosystem · Multi-tenant SaaS for South African schools. Grounded in CAPS canon, ATP pacing, SIAS guidance, and strict POPIA compliance.
-            </p>
+            {editMode ? (
+              <textarea className="inp w-full text-[11px]" rows={2} value={overrides.footerSummary} onChange={(e) => updateOverride('footerSummary', e.target.value)} />
+            ) : (
+              <p className="text-[11px] leading-relaxed text-[#CBD5E1]">{overrides.footerSummary}</p>
+            )}
             <p className="text-[10px] text-emerald-400 font-mono">
-              Repository: Sarah-JaneHarding/infinite-ai-ecosystem
+              {addressOneLine}
+            </p>
+            <p className="text-[11px] font-mono text-cyan-300 pt-1">
+              <a href={`mailto:${BRAND.email}`} className="underline hover:text-white">{BRAND.email}</a> · {BRAND.phone} · {BRAND.domain}
             </p>
           </div>
 
@@ -1590,8 +1907,8 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
             <div className="flex flex-col gap-1.5 text-[11px]">
               <button onClick={() => navigateTo('problem')} className="text-left hover:text-white transition-colors">01 · The Problem, In Plain Terms</button>
               <button onClick={() => navigateTo('ecosystem')} className="text-left hover:text-white transition-colors">02 · The Product, As An Ecosystem (7 Habitats)</button>
-              <button onClick={() => navigateTo('how')} className="text-left hover:text-white transition-colors">03 · How We Solve It & 4 Laws</button>
-              <button onClick={() => navigateTo('roles')} className="text-left hover:text-white transition-colors">04 · Who It's For & Personas</button>
+              <button onClick={() => navigateTo('how')} className="text-left hover:text-white transition-colors">03 · How We Solve It, 4 Laws &amp; Learning Engine</button>
+              <button onClick={() => navigateTo('roles')} className="text-left hover:text-white transition-colors">04 · Who It's For &amp; Personas</button>
               <button onClick={() => navigateTo('trust')} className="text-left hover:text-white transition-colors">05 · Trust, Made Visible</button>
               <button onClick={() => navigateTo('pd')} className="text-left hover:text-white transition-colors">06 · Grow The People (PD Courses)</button>
               <button onClick={() => navigateTo('start')} className="text-left text-amber-300 hover:text-white transition-colors font-semibold">07 · Start A School Pilot →</button>
@@ -1600,17 +1917,21 @@ export const EducationEcosystemWebsite: React.FC<Props> = ({ onSwitchToOps }) =>
 
           <div className="space-y-2">
             <p className="kick text-[10px] text-amber-400">Our Standing Principle</p>
-            <p className="text-[11px] text-[#E9EDF8] italic border-l-2 border-amber-400 pl-2.5 py-0.5">
-              "AI drafts. The teacher decides. Always."
-            </p>
+            {editMode ? (
+              <input className="inp w-full text-[11px]" value={overrides.standingPrinciple} onChange={(e) => updateOverride('standingPrinciple', e.target.value)} />
+            ) : (
+              <p className="text-[11px] text-[#E9EDF8] italic border-l-2 border-amber-400 pl-2.5 py-0.5">
+                "{overrides.standingPrinciple}"
+              </p>
+            )}
             <p className="text-[10px] text-[#CBD5E1]">
-              Nothing reaches a learner or guardian without explicit human countersignature. A gate that cannot be bypassed in production.
+              Nothing reaches a learner or guardian without explicit human countersignature. {BRAND.founder.name} ({BRAND.founder.title}).
             </p>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 mt-8 border-t border-[rgba(148,163,255,0.08)] flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px]">
-          <p>© 2026 INFINITE-AI · Evidence, System, Capacity — working together.</p>
+          <p>© 2026 {BRAND.name} · {BRAND.product} · {BRAND.domain}</p>
           <div className="flex items-center gap-3">
             <a 
               href="https://github.com/Sarah-JaneHarding/infinite-ai-ecosystem" 

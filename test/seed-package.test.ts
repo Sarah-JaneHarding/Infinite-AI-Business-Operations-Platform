@@ -36,7 +36,7 @@ describe('ingesting the package v1.4 and the library index', () => {
   });
   it('the stored package is the branded v1.4 (tagline and contact line present, no secrets)', () => {
     const html = readFileSync(join(dir, 'Infinite-AI-Business-Planning-Package-v1.4.html'), 'utf8');
-    for (const s of ['EDUCATE - INNOVATE - TRANSFORM', 'infinite-ai-ecosystem@protonmail.com', '+27 611 939 620', 'Version 1.4']) expect(html, s).toContain(s);
+    for (const s of ['EDUCATE - INNOVATE - TRANSFORM', 'founders@infinite-ai.co.za', '+27 611 939 620', 'Version 1.4']) expect(html, s).toContain(s);
     expect(html).not.toMatch(/sk-ant-|ghp_|OPS_USERS=/);
   });
 });

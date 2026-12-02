@@ -12,7 +12,7 @@ describe('brand', () => {
   it('holds the supplied details exactly', () => {
     expect(BRAND.tagline).toBe('EDUCATE - INNOVATE - TRANSFORM');
     expect(BRAND.phone).toBe('+27 611 939 620');
-    expect(BRAND.email).toBe('infinite-ai-ecosystem@protonmail.com');
+    expect(BRAND.email).toBe('founders@infinite-ai.co.za');
     expect(addressOneLine).toBe('10 Jellicoe Street, Pinetown, KwaZulu-Natal, 3610, South Africa');
     expect(BRAND.founder.name).toBe('Sarah-Jane Harding');
   });

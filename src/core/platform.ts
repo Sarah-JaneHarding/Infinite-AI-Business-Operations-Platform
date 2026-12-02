@@ -11,6 +11,7 @@ import { DEFAULT_SIGNING, SINGLE_SIGNER, holdsProfession, requiresTwoPerson, sol
 import { contractFor } from '../departments/custom';
 import { LIBRARY_DOC_AGENT, listDocuments, needsReview } from './documents';
 import { ERASURE_CATEGORIES, normalizeSubject, type ErasureCategory, type ErasureRequest } from './erasure';
+import { learningEngine } from './learningEngine';
 
 export interface Artefact {
   id: string;
@@ -266,9 +267,10 @@ export class Platform {
     let engineName = this.gateway.engineName;
     const nf = agent.narrativeFacts?.(ctx);
     if (nf) {
+      const learned = learningEngine.getLearningContextForAgent(agent.id);
       const prompt = `Summarise for a South African education-company operations reader. Do not add numbers or facts not listed.\n${Object.entries(nf).map(([k, v]) => `${k}: ${v}`).join('\n')}`;
       const d = deidentify(prompt, ['agent:' + agent.id, ...Object.keys(facts).slice(0, 0)], this.knownNames);
-      const res = await this.gateway.complete({ orgId: this.orgId, agentId: agent.id, purpose: agent.purpose, system: 'You draft. A human decides. Never invent numbers.', prompt: d.text, provenance: d.provenance, context: nf });
+      const res = await this.gateway.complete({ orgId: this.orgId, agentId: agent.id, purpose: agent.purpose, system: `You draft. A human decides. Never invent numbers.\n${learned.slice(0, 800)}`, prompt: d.text, provenance: d.provenance, context: nf });
       engineName = res.engine;
       doc = { ...doc, blocks: [...doc.blocks, { type: 'h', level: 2, text: 'Narrative (AI draft)' }, { type: 'p', text: res.text }] };
     }
@@ -435,6 +437,33 @@ export class Platform {
     // An approval names the version and content it approves, so the server can bind the solo wait to this exact approval.
     const bound = decision === 'APPROVED' ? { version: cur.version, docHash: cur.docHash ?? (await sha256Hex(canonical(cur.doc))) } : {};
     await this.ledger.append({ orgId: this.orgId, actor: approver.id, action: 'hitl.' + decision.toLowerCase(), subject: artefactId, detail: { note, ...mark, ...bound } });
+    try {
+      learningEngine.recordSignal({
+        agentId: cur.agentId,
+        dept: cur.dept,
+        artefactId,
+        type: decision === 'APPROVED' ? 'APPROVAL' : 'REJECTION',
+        actor: approver.id,
+        reasonCode: decision === 'REJECTED' ? note.trim() : undefined,
+        summary: `${decision}: ${cur.title}${note.trim() ? ` — ${note.trim()}` : ''}`,
+      });
+    } catch { /* never let learning telemetry break governance */ }
+    return next;
+  }
+
+  /** Reverses an independent or draft artefact decision back to REJECTED/DRAFT with immutable ledger audit and Learning Engine signal. */
+  async reverseArtefact(artefactId: string, by: Actor, reason: string): Promise<Artefact> {
+    const cur = this.artefact(artefactId);
+    if (!cur) throw new Error('Unknown artefact.');
+    if (by.kind !== 'human' || isAutonomous(by.id)) throw new RunRefused('hitl', 'Only a named human can reverse an artefact decision.');
+    if (cur.status === 'RATIFIED' || cur.status === 'INGESTED') throw new RunRefused('hitl', 'Ratified artefacts require a signed revision rather than direct reversal.');
+    const cleanReason = reason.trim() || 'Reversed after audit review';
+    const next: Artefact = { ...withoutSigning(cur), id: artefactId, status: 'REJECTED', approvedBy: by.id, note: `REVERSED: ${cleanReason}`, version: cur.version + 1, at: new Date().toISOString() };
+    await this.saveVersion(next, by.id);
+    await this.ledger.append({ orgId: this.orgId, actor: by.id, action: 'artefact.reversed', subject: artefactId, detail: { agentId: cur.agentId, priorStatus: cur.status, reason: cleanReason } });
+    try {
+      learningEngine.recordSignal({ agentId: cur.agentId, dept: cur.dept, artefactId, type: 'REJECTION', actor: by.id, reasonCode: cleanReason, summary: `Reversed ${cur.title}: ${cleanReason}` });
+    } catch { /* ignore */ }
     return next;
   }
 
@@ -520,6 +549,9 @@ export class Platform {
     const was = before.blocks.map((b) => b.text ?? '').filter(Boolean);
     const now = after.blocks.map((b) => b.text ?? '').filter(Boolean);
     const changed = now.filter((t) => !was.includes(t));
+    try {
+      learningEngine.recordHumanEditDiff(before, after, agentId, by, artefactId);
+    } catch { /* never let client learning engine break edits */ }
     if (!changed.length) return;
     try {
       const d = deidentify(changed.slice(0, 5).join('\n'), ['human-edit:' + artefactId]);

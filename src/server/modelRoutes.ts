@@ -76,5 +76,14 @@ export function modelRoutes(hub: ModelHub): Router {
     res.json(await hub.recommend(agent, currentValues, actorOf(res), ask.round, ask.exclude));
   }));
 
+  r.post('/ai/interview-turn', wrap(async (req, res) => {
+    const { agentId, taskName = '', userMessage = '', currentValues = {}, history = [] } = req.body ?? {};
+    if (typeof agentId !== 'string' || !agentId) return void res.status(400).json({ error: 'agentId is required' });
+    if (typeof userMessage !== 'string' || !userMessage.trim()) return void res.status(400).json({ error: 'userMessage string is required' });
+    const agent = agentById(agentId);
+    if (!agent) return void res.status(404).json({ error: `Agent ${agentId} not found` });
+    res.json(await hub.interviewTurn(agent, { taskName: String(taskName), userMessage, currentValues, history }, actorOf(res)));
+  }));
+
   return r;
 }

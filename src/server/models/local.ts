@@ -1,6 +1,7 @@
 import { agentById } from '../../departments';
 import type { AgentContract } from '../../core/agent';
 import { excludeSeen } from '../../core/suggest';
+import { generateRelevantAgentInputs } from '../../core/agentInterview';
 
 export interface ToolInvocationRecord {
   name: string;
@@ -25,6 +26,11 @@ export interface AgentRecommendationResult {
  */
 export function getDeterministicRecommendations(agent: AgentContract, currentValues: Record<string, string> = {}, round = 0, exclude: readonly string[] = []): Omit<AgentRecommendationResult, 'toolsUsed' | 'generatedWith'> & { cycled: boolean } {
     const strategicRecommendations: string[] = [];
+    const generated = generateRelevantAgentInputs(agent, {
+      currentValues,
+      round,
+      userContext: Object.values(currentValues).filter(Boolean).join(' · '),
+    });
     const recommendedInputs: Record<string, string> = {};
     const complianceGuidance: string[] = [
       'POPIA Section 72 Invariant: Ensure all learner and operational data remains resident in AWS Cape Town (af-south-1).',
@@ -32,45 +38,13 @@ export function getDeterministicRecommendations(agent: AgentContract, currentVal
       'De-identification: Use pseudonymous learner identifiers (e.g. LRN-7402) rather than national ID numbers or full names.'
     ];
     const suggestedNextSteps: string[] = [
-      'Click "Apply to Form" to populate the recommended operational parameters.',
-      'Review drafted output in Studio Artefacts viewer.',
+      'Review or chat with the agent interviewer to refine the generated inputs.',
+      'Inspect and approve the compiled RCCF draft prompt.',
       agent.secondApprover ? 'Route to second approver for required dual-signoff.' : 'Execute human ratification to commit to the audit ledger.'
     ];
 
-    // Populate intelligent defaults based on agent inputs
     for (const input of agent.inputs) {
-      if (currentValues[input.key]) {
-        recommendedInputs[input.key] = currentValues[input.key];
-        continue;
-      }
-
-      if (input.kind === 'select' && input.options && input.options.length > 0) {
-        recommendedInputs[input.key] = input.options[0];
-      } else if (input.kind === 'number') {
-        if (input.key.toLowerCase().includes('fee') || input.key.toLowerCase().includes('price') || input.key.toLowerCase().includes('rate')) {
-          recommendedInputs[input.key] = '4000';
-        } else if (input.key.toLowerCase().includes('count') || input.key.toLowerCase().includes('schools') || input.key.toLowerCase().includes('tenants')) {
-          recommendedInputs[input.key] = '12';
-        } else if (input.key.toLowerCase().includes('day') || input.key.toLowerCase().includes('term')) {
-          recommendedInputs[input.key] = '30';
-        } else {
-          recommendedInputs[input.key] = '10';
-        }
-      } else if (input.kind === 'longtext') {
-        recommendedInputs[input.key] = `Comprehensive operational review for South African primary school deployment. Aligned with CAPS Curriculum standards, POPIA Section 72 data sovereignty, and SIAS tiered learning interventions under the R4,000/month model.`;
-      } else {
-        if (input.key.toLowerCase().includes('school')) {
-          recommendedInputs[input.key] = 'Strelitzia Primary School (Western Cape)';
-        } else if (input.key.toLowerCase().includes('period') || input.key.toLowerCase().includes('date')) {
-          recommendedInputs[input.key] = '2026-Q1';
-        } else if (input.key.toLowerCase().includes('name') || input.key.toLowerCase().includes('title')) {
-          recommendedInputs[input.key] = `Infinite-AI Operational Directive - ${agent.name}`;
-        } else if (input.key.toLowerCase().includes('curr') || input.key.toLowerCase().includes('mon')) {
-          recommendedInputs[input.key] = 'ZAR';
-        } else {
-          recommendedInputs[input.key] = `Standard ops baseline for ${agent.name}`;
-        }
-      }
+      recommendedInputs[input.key] = currentValues[input.key] ? currentValues[input.key]! : (generated[input.key] ?? '');
     }
 
     // Agent-family specific recommendations

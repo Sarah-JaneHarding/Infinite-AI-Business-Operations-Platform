@@ -40,7 +40,7 @@ export function BlockEditor({ b, set }: { b: Block; set: (n: Block) => void }) {
 }
 
 function ArtefactPanel({ a }: { a: Artefact }) {
-  const { p, actor, bump, health, mode, signing } = useOps();
+  const { p, actor, bump, health, mode, signing, go } = useOps();
   const agent = contractFor(a.agentId, p!.warehouse);
   const approveGate = can(a, actor.id, { signing, now: new Date(), defs: p!.warehouse });
   const [mode2, setMode2] = useState<'preview' | 'markdown' | 'edit' | 'history' | 'ledger'>('preview');
@@ -65,6 +65,9 @@ function ArtefactPanel({ a }: { a: Artefact }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
+        <button type="button" className="btn text-xs py-1 px-2.5" onClick={() => go({ name: 'studio' })}>
+          ← All Artefacts
+        </button>
         <h2 className="text-xl font-bold">{a.title}</h2>
         <Badge tone={statusTone(a.status)}>{a.status.replace('_', ' ')}</Badge>
         <Badge>v{a.version}</Badge>
