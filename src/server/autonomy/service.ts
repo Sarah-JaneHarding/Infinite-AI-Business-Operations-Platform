@@ -211,8 +211,14 @@ export class AutonomyService {
   /** A trigger asks for a task. Nothing from the trigger but its kind, slot or event name is kept. Returns null when one is already there. */
   private async enqueueFromTrigger(o: StandingOrder, origin: Exclude<TaskOrigin, { kind: 'person' }>): Promise<Task | null> {
     const dedupeKey = origin.kind === 'schedule' ? `schedule:${origin.slot}` : `event:${origin.event}`;
-    const mine = this.latestTasks().filter((t) => t.orderId === o.id && t.dedupeKey === dedupeKey);
-    if (origin.kind === 'schedule' ? mine.length : mine.some((t) => t.status === 'QUEUED')) return null;
+    const all = this.latestTasks().filter((t) => t.orderId === o.id);
+    if (origin.kind === 'schedule') {
+      if (all.some((t) => t.dedupeKey === dedupeKey)) return null; // a slot is queued once, whatever became of its task
+    } else if (all.some((t) => t.origin.kind === 'event' && (t.status === 'QUEUED' || t.status === 'RUNNING'))) {
+      // RUNNING counts: drain marks a task RUNNING before its 'autonomy.started' row is written, and in that window
+      // neither the QUEUED check nor the cooldown (which reads that row) can see it.
+      return null;
+    }
     const t = this.queue(o, { priority: 2, due: this.now().toISOString(), origin, dedupeKey });
     await this.audit('autonomy.task.queued', `auto:${o.id}`, o.id, { taskId: t.id, priority: t.priority, due: t.due, origin: origin.kind });
     return t;
