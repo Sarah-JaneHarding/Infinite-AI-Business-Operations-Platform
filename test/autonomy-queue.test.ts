@@ -168,6 +168,29 @@ describe('the task queue: triggers feed it without duplicates', () => {
     expect(h.svc.tasks()[0]!.origin).toEqual({ kind: 'event', event: 'push' });
   });
 
+  it('an event arriving between a task being marked RUNNING and its started row being written enqueues nothing', async () => {
+    const h = setup();
+    const o = await active(h, { kind: 'event', events: ['push'], cooldownMinutes: 60 }, { maxRunsPerDay: 3 });
+    // The window: drain has appended the RUNNING row, but the 'autonomy.started' ledger row does not exist yet.
+    const append = h.store.append;
+    const storm: Promise<unknown>[] = [];
+    let fired = false;
+    h.store.append = (c, r) => {
+      append(c, r);
+      if (!fired && c === 'autonomy_tasks' && r.status === 'RUNNING') {
+        fired = true;
+        expect(count(h, 'autonomy.started')).toBe(0);
+        storm.push(h.svc.onEvent('push'), h.svc.onEvent('push'));
+      }
+    };
+    await h.svc.onEvent('push');
+    await Promise.all(storm);
+    expect(fired).toBe(true);
+    expect(h.svc.tasks().filter((t) => t.orderId === o.id)).toHaveLength(1);
+    expect(h.runner.run).toHaveBeenCalledTimes(1);
+    expect(count(h, 'autonomy.started')).toBe(1);
+  });
+
   it('an event runs through the queue when the order has budget, and its content never reaches the task', async () => {
     const h = setup();
     await active(h, { kind: 'event', events: ['push'], cooldownMinutes: 60 });
