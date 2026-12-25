@@ -10,6 +10,18 @@
 
 **Spec:** `docs/superpowers/specs/2026-11-14-integrated-platform-design.md` section 5.5, in the Ops repo. Token contract: `docs/BRAND_TOKENS.md` (Ops repo). All work in this plan is in the **Ecosystem repo** (`/home/user/infinite-ai-ecosystem`), whose `CLAUDE.md` binds every task.
 
+## Owner decisions of 2026-12-11 (these override anything below that conflicts)
+
+1. **OQ-050 approved:** the OFL licence for Space Grotesk, Inter and Space Mono. Task 4 is unblocked.
+2. **OQ-051 decided:** the Ops colours win, **with a light background for the Ecosystem.** Reading of the owner's words: **light is the default theme**, and dark stays available through the theme switch as an opt-in. This reverses ruling 2 and the "dark is the default" constraint below. The brand's own colours (Deep Space, Midnight, Plasma Cyan, Neural Violet, Spark Gold, Rose) are the dark theme and the accents. If "instead" meant light only, the switch and the dark theme are dropped; the owner confirms in the first Phase 2 PR.
+3. **What follows from a light default:**
+   - `tokens.css` defines the light theme at `:root` and the dark theme at `:root[data-theme='dark']`. `parseTheme` returns `light` for anything except the exact string `dark`; the cookie is `iai-theme=dark` only when the person chose dark. Review Focus 1 now applies to the default theme: every light pair is tested first, and the dark pairs are the brand's own (already measured in the Ops repo, lowest 5.01:1).
+   - **The light palette is the primary design work** (ruling 3): surfaces are white and a pale cool grey, text is `inkLight`, links and primary text use `cyanOnLight` and `violetOnLight`, muted text uses `mutedLight`, Plasma Cyan and Neural Violet appear as fills behind dark text or as accents, never as text on white. The owner ratifies the light palette in the PR before merge.
+   - **No duplicate names:** the vendored `brand.tokens.css` defines the dark values at `:root`, so it is kept as the reference copy for the drift test and is **not loaded by the app**. The sync script also generates `packages/design-system/src/brand/theme.generated.css` from the JSON: the dark block under `:root[data-theme='dark']`, plus the shared font and radius variables. The light block is the derived part and is written by hand in `tokens.css`, with its own contrast test.
+4. **OPQ-034 confirmed:** the Ecosystem has no subject colours; Phase 2 implements the ratified kit and keeps the spacing, radius and shadow scales.
+5. **No credential is needed for the drift check.** Both repositories are public, so Task 6 Step 5 is built unconditionally. It reads `brand/brand.tokens.json` from the Ops repository's `main` through the public GitHub API (the workflow's own token is used only to avoid rate limits) and fails with a clear message if the `version` differs or the file cannot be read. It is a weekly schedule plus a manual trigger.
+6. **The expired `commons_pattern_sharing` flag** was already removed from the Ecosystem's `main` (commit `24173ed`), so nothing in this plan depends on it.
+
 ## What the audit found (2026-11-16, read-only; facts, not assumptions)
 
 - The premise of OPQ-034 was wrong. The Ecosystem's own `docs/BRAND_KIT.md` was ratified 2026-08-26 and already uses the Ops direction (Ink, Violet, Cyan, Space Grotesk, Inter, the lemniscate), and it retires the eight-hue palette, Playfair Display and the tagline "Educate · Innovate · Transform". `packages/design-system/src/tokens.css` is stale: 71 unique `--iai-*` names, 87 declarations, light by default, eight hues, Playfair and DM Sans, and it calls the kit "candidate". There are no subject colours.
